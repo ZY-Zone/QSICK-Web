@@ -108,7 +108,8 @@ qsick 内核（Python · FastAPI）
           </div>
 
           <h3>多实例：一条消息的归属</h3>
-          <p>消息处理已经从"一个全局运行时"下放到<strong>每个实例</strong>。一个实例（<code>C0</code>、<code>C1</code> …）在 QQ 侧就是一个登录的号，拥有自己的消息数据库、消息处理器与一组网络配置。</p>
+          <p>消息处理已经从"一个全局运行时"下放到<strong>每个实例</strong>。一个实例在 QQ 侧就是一个登录的号，拥有自己的消息数据库、消息处理器与一组网络配置。</p>
+          <p>实例的形态有两代：现在是 <code>Pipe</code>——一份客户端被重复启动，每次启动是一个<strong>会话</strong>（<code>Pipe/dll/&lt;tmp_id&gt;/</code>，各自一个进程与端口）；早期是 <code>C0</code>、<code>C1</code>…… 每个账号一个目录（headless，或每个账号各铺一份客户端）。无论哪一代，归属规则相同。</p>
           <ul>
             <li>QQ 宿主的事件先进入<strong>该实例</strong>的消息处理器，而不是某个全局单例。</li>
             <li>先由 maxStore 把原始 payload 完整落盘，再按该实例每条网络配置的协议编码分发；<strong>顺序不能反</strong>——先裁剪再存，历史数据就只剩当时那个协议要的字段。</li>
@@ -119,7 +120,9 @@ qsick 内核（Python · FastAPI）
           <div class="code-block">
             <div class="cb-bar"><span class="cb-lang">pipeline</span><button class="copy-code" type="button">复制</button></div>
             <pre><code>宿主机事件
-  → HeadlessTransport.push（按实例归类，附带 instance / account）
+  → transport.push（按实例归类，附带 instance / account）
+       pipe：每个会话写自己的 dll/&lt;tmp_id&gt;/events.jsonl（原生包另走 packet-events.jsonl），
+             core 从文件读；headless：POST /api/headless/event
   → Runtime._handle
       · login 事件        → 该实例的 LoginState
       · message.*         → Message.from_payload
@@ -151,7 +154,20 @@ qsick 内核（Python · FastAPI）
   "params": [{"name": "group_id", "kind": "int", "required": true}]
 }</code></pre>
           </div>
-          <p>当前 <span class="badge-pill">242</span> 条目录项全部已是 <code>implemented</code>；QQ 能否真的执行由运行时判定（不支持的 op 回 <code>1502</code>）。测试用的 <code>verify_catalog()</code> 会检查每条 JSON 都有模块、有类，并且真的覆写了 <code>run()</code>。</p>
+          <p>当前 <span class="badge-pill">247</span> 条目录项全部已是 <code>implemented</code>；QQ 能否真的执行由运行时判定（不支持的 op 回 <code>1502</code>）。测试用的 <code>verify_catalog()</code> 会检查每条 JSON 都有模块、有类，并且真的覆写了 <code>run()</code>。</p>
+          <p>每条记录还有一个 <code>wire</code> 字段，说明“谁来执行”：</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col"><code>wire</code></th><th scope="col">条数</th><th scope="col">含义</th></tr></thead>
+              <tbody>
+                <tr><td><code>core</code></td><td>79</td><td>内核直接完成，永不到达载荷</td></tr>
+                <tr><td><code>pending</code></td><td>135</td><td>已注册适配器，等 QQ 侧的载荷 op</td></tr>
+                <tr><td>无</td><td>30</td><td>QQ 空间系列，经 <code>service_call</code> 组合，不绑定单一 op</td></tr>
+                <tr><td><code>payload</code></td><td>3</td><td>已绑定的载荷 op（<code>service_methods</code>、<code>service_call</code>、<code>get_group_notices</code>）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>pending</code> 不等于“不可用”：部分动作由 <code>actions/base.py</code> 组合多个 op 实现。真正的运行时结论要看仓库里的实测表，而不是这个字段。</p>
 
           <h3>动作分发与失败姿态</h3>
           <p>一次调用的路径是：OneBot 请求 → <code>runtime.invoke</code> → <code>ActionRegistry.dispatch</code> → <code>ActionContext.call(op)</code> → <code>transport.send(op, params)</code> → payload 在 QQ 侧执行 → JSON 结果。<code>ActionContext</code> 是处理器唯一能碰到的面：transport、config、store、rkey、媒体解析器与登录状态。处理器从不直接接触管道或 payload，因此可以对着 <code>MockTransport</code> 测试。</p>
@@ -192,7 +208,7 @@ qsick 内核（Python · FastAPI）
           <ul>
             <li><strong>反向 WebSocket。</strong><code>onebot.reverse_ws_urls</code> 让 QSICK 成为拨号方：发送 <code>X-Self-ID</code>、<code>X-Client-Role: Universal</code>，配置了令牌则再发 <code>Authorization: Bearer &lt;token&gt;</code>。连上之后的行为与入站 WS 一致——发生命周期事件、收动作、发事件；重连按 URL 各自退避，失败不会波及 HTTP/WS 监听器。</li>
             <li><strong>认证。</strong>HTTP / WS / SSE 用 <code>secrets.compare_digest</code> 比对 <code>onebot.access_token</code>；反向 WS 在 <code>Authorization</code> 头里发送同一个令牌。管道认证另有三种模式（<code>random</code> / <code>fixed</code> / <code>none</code>），细节见 Payload ABI。</li>
-            <li><strong>持久化。</strong>每个实例一个库：<code>data/instances/C1/messages.db</code>，后端是 maxStore。每条 payload 落两个粒度——整包 JSON（<code>raw_json</code>）与按 JSON 指针摊平的字段表（<code>raw_frames</code>）。冗余是刻意的：整包保证能原样还回去，摊平表保证字段改名、嵌套加深之后旧数据仍能按路径取出来。</li>
+            <li><strong>持久化。</strong>每个实例一个库：<code>data/instances/&lt;实例或账号&gt;/messages.db</code>，后端是 maxStore。每条 payload 落两个粒度——整包 JSON（<code>raw_json</code>）与按 JSON 指针摊平的字段表（<code>raw_frames</code>）。冗余是刻意的：整包保证能原样还回去，摊平表保证字段改名、嵌套加深之后旧数据仍能按路径取出来。</li>
           </ul>
 </article>
 <nav class="docs-pager" aria-label="上一篇 / 下一篇">

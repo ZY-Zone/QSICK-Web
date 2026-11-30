@@ -98,22 +98,26 @@
 
           <h3>创建 pipe 会话</h3>
           <p><strong>pipe 会话通常在 QSICK 启动时就已经创建好了</strong>：首次初始化会准备好客户端副本与默认会话，日常使用不需要再走“新建实例”的旧流程。</p>
-          <p>要再开一个账号，打开 WebUI 的<strong>账户管理 → pipe session</strong>，点<strong>「新增 session」</strong>即可创建新的 pipe 会话。每个 session 有独立进程、独立数据目录与 DLL 端口，互不影响。对应接口：</p>
+          <p>要再开一个账号，打开 WebUI 的<strong>账户管理 → pipe session</strong>，点<strong>「新增 session」</strong>即可创建新的 pipe 会话。它<strong>不复制客户端</strong>：每个 session 只是 <code>Pipe/QQ.exe</code> 的一次新启动——独立进程、一份自己的 DLL 副本、一个自己的端口（7540–9198），共用同一份客户端。对应接口：</p>
           <div class="code-block">
             <div class="cb-bar"><span class="cb-lang">http</span><button class="copy-code" type="button">复制</button></div>
             <pre><code>POST /api/sessions
 Content-Type: application/json</code></pre>
           </div>
           <p>创建后在 session 列表里启动并扫码登录即可。关闭 session 只结束进程，保留目录与端口；删除才会连同 DLL 目录一起移除。</p>
+          <div class="callout">
+            <svg aria-hidden="true"><use href="#i-info"/></svg>
+            <div><strong>两个端口，别混。</strong><code>port</code> 是下次启动要用的号，<code>nowport</code> 是进程<em>实际</em>绑定的号，没在跑时为 <code>0</code>。改了运行中会话的端口只写进配置、下次启动才生效——DLL 的监听由 <code>QsickStartHttp(port)</code> 一次性创建，没有停止或重绑。所以探测必须用 <code>nowport</code>，否则会把健康的会话报成已停止。</div>
+          </div>
           <p><del>新建实例（headless / pipe 类型选择）</del> 已不推荐；旧入口仍保留，仅供兼容旧脚本。</p>
 
           <h3>模板：硬链接，不是复制</h3>
           <p><code>pipe</code> 实例不能靠"写几个 json"建出来——它要能立刻启动，就得有 <code>QQ.exe</code>、<code>versions/&lt;版本&gt;/resources/app/wrapper.node</code> 与全部依赖 DLL。所以先从一份官方客户端生成模板（<code>instanceTemplates/pipe-9.9.33-52230/</code>），之后每次建实例把它铺过去。</p>
-          <p>一份客户端约 <strong>1868 个文件、1.1 GB</strong>；真复制 5 个实例就是 5.5 GB，而其中 99% 是一模一样的只读 DLL 与资源。铺实例时文件全部用 <code>os.link</code> 建硬链接——<strong>模板的 inode 等于实例的 inode，磁盘上只存一份数据</strong>。实测生成模板 0.4 秒（<code>linked=1868 copied=0</code>），建一个实例 0.5 秒 / 1871 个文件，磁盘几乎不增。跨卷或不支持硬链接时自动退回复制：宁可占空间，也不能建不出来。</p>
+          <p>一份客户端约 <strong>1868 个文件、1.1 GB</strong>；真复制 5 份就是 5.5 GB，而其中 99% 是一模一样的只读 DLL 与资源。铺客户端时文件全部用 <code>os.link</code> 建硬链接——<strong>模板的 inode 等于实例的 inode，磁盘上只存一份数据</strong>。实测生成模板 0.4 秒（<code>linked=1868 copied=0</code>），铺一次客户端 0.5 秒 / 1871 个文件，磁盘几乎不增。跨卷或不支持硬链接时自动退回复制：宁可占空间，也不能建不出来。<strong>之后每个会话只新增 <code>dll/&lt;tmp_id&gt;/</code> 与端口，不再复制客户端</strong>——早先每会话复制一份要 1.3 GB，那既不叫多开，也不该由磁盘承担。</p>
           <p>模板生成与实例铺设时会顺手做三件事，否则"复制过去"并不等于"能用"：</p>
           <ol>
             <li><strong>对齐版本。</strong>把 <code>resources/app/package.json</code> 的 <code>version</code> 改成与 <code>versions/</code> 目录名一致。启动器靠这个字段判断该运行哪个版本，不一致会以为需要更新，第一次启动就卡在下载上。</li>
-            <li><strong>隔离数据目录。</strong>启动参数带 <code>--user-data-dir</code>，把 Electron 的 Cache、Cookies、Local Storage 指到该实例自己的目录；注入的 DLL 再把 <code>Documents</code> 一类 shell 文件夹 API 重定向到实例的 <code>owndata</code>。不隔离的话多个实例会共用 <code>%APPDATA%\Tencent\QQ</code> 与同一份原生数据，后启动的要么抢到前一个的登录态，要么直接抱怨"已在运行"。</li>
+            <li><strong>分开进程级缓存。</strong>启动参数带 <code>--user-data-dir</code>，把 Electron 的 Cache、Cookies、Local Storage、Crashpad 指到 <code>owndata/userdata/&lt;账号&gt;</code>（还没登录时用会话的临时 ID）。必须<strong>按账号</strong>分：多个会话是同一份客户端重复启动，共用同一份 QQ 业务数据，但两个进程同时写同一份缓存会互相破坏 Cookies。QQ 的业务数据根不硬隔离，见下。</li>
             <li><strong>给一个启动入口。</strong>生成 <code>launch.bat</code>，双击即可启动该实例的 QQ；正常流程是从 WebUI 点「启动」，由 <code>start()</code> 拉起同样的命令。</li>
           </ol>
           <p>模板从一份完整官方客户端生成，按顺序查找：<code>%QSICK_QQ_SOURCE%</code>、<code>{项目根}\QQNT-&lt;版本&gt;</code>、<code>%ProgramFiles%\Tencent\QQNT</code>、<code>%ProgramFiles(x86)%\Tencent\QQNT</code>。找不到就是明确报错，不会静默建出一个起不来的实例。模板本身不随仓库分发（1.1 GB），已在 <code>.gitignore</code> 里。</p>
@@ -122,12 +126,12 @@ Content-Type: application/json</code></pre>
           <div class="code-block">
             <div class="cb-bar"><span class="cb-lang">flow</span><button class="copy-code" type="button">复制</button></div>
             <pre><code>start()
- └─ pipe：CREATE_SUSPENDED 启动 QQ.exe --user-data-dir=&lt;实例&gt;/...
+ └─ pipe：CREATE_SUSPENDED 启动 QQ.exe --user-data-dir=&lt;实例&gt;/owndata/userdata/&lt;账号&gt;
           ├─ 注入 payload（CreateRemoteThread → LoadLibraryW）
           ├─ 绑定 Job Object（子进程随实例一起回收）
           ├─ 恢复线程，客户端开始初始化
           ├─ 隐藏窗口（IAT hook + 扫窗线程）
-          └─ 重定向数据目录（Documents → 实例 owndata）</code></pre>
+          └─ TEMP/TMP 进实例；业务数据根按 QQ 自己的配置取</code></pre>
           </div>
           <p><code>pipe</code> 会话的启动只有一条路径。<strong>不改客户端任何文件</strong>：<code>application.asar</code>、<code>wrapper.node</code>、<code>major.node</code>、<code>package.json</code> 这四个受校验文件一字节不动，校验必定通过；注入完全在内存里进行。之所以不能照抄 NapCat 改写 <code>main</code> 的思路，是因为该版本客户端对 <code>package.json</code> 做的是<strong>内容哈希</strong>校验——实测连只改缩进都会报「文件已损坏」，没有"小心地改"的余地。</p>
           <div class="callout">
@@ -139,23 +143,25 @@ Content-Type: application/json</code></pre>
             <div><strong><code>--no-sandbox</code> 默认<em>不</em>加。</strong>它曾经是硬编码的"必需参数"，理由是"不加就 <code>0x80000003</code> 退出"——那个观察是真的，但因果搞反了：真正的问题是实例目录的 ACL，<code>--no-sandbox</code> 只是绕过了启动失败。而绕过之后 Chromium 沙箱被关掉，QQ 反而会判定"个人文件夹未授权"，用弹窗顶替崩溃，更难排查。ACL 正常后它从必需品变成了新的故障源；确实需要时用 <code>QSICK_PIPE_NO_SANDBOX=1</code> 临时打开。实现细节见仓库的 <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/blob/main/docs/pipe-injection.md" target="_blank" rel="noopener">pipe-injection.md</a>。</div>
           </div>
 
-          <h3>多实例隔离</h3>
+          <h3>多实例：分开缓存，共用数据根</h3>
           <div class="table-wrap">
             <table>
-              <thead><tr><th scope="col">资源</th><th scope="col">隔离方式</th><th scope="col">验证</th></tr></thead>
+              <thead><tr><th scope="col">资源</th><th scope="col">现在的做法</th></tr></thead>
               <tbody>
-                <tr><td>Electron userData（Cache、Cookies、Local Storage）</td><td><code>--user-data-dir</code> 指到实例自己的 userdata</td><td>两个实例各自生成 userdata</td></tr>
-                <tr><td>原生数据根（<code>Documents\Tencent Files</code>）</td><td>DLL hook shell 文件夹 API → 实例 <code>owndata</code></td><td>两实例 <code>datadir=1</code>，<code>owndata</code> 各 40+ 文件</td></tr>
-                <tr><td>单实例锁</td><td>上述两者都隔离后自然不冲突</td><td>同时运行互不干扰</td></tr>
+                <tr><td>Electron userData（Cache、Cookies、Local Storage、Crashpad）</td><td><code>--user-data-dir</code> 指到 <code>owndata/userdata/&lt;账号&gt;</code>，按账号分</td></tr>
+                <tr><td><code>TEMP</code> / <code>TMP</code></td><td>指到 <code>owndata/temp</code>：临时文件不属于账号数据，放实例里便于清理</td></tr>
+                <tr><td><code>APPDATA</code> / <code>LOCALAPPDATA</code> / <code>USERPROFILE</code></td><td>保持真实值，不改写</td></tr>
+                <tr><td>QQ 业务数据根（<code>Documents\Tencent Files</code>）</td><td>读 QQ 自己的 <code>UserDataInfo.ini</code>（公共文档下），实例创建时给该目录授权 ACL</td></tr>
               </tbody>
             </table>
           </div>
-          <p>实测同时启动 C1 与 C2：两个实例都存活、各有 3 个子进程、注入握手值均为 <code>0xC0DE0001</code>，进程树没有交叉，<code>owndata</code> 各自独立。</p>
+          <p>早先试过把 <code>APPDATA</code>/<code>LOCALAPPDATA</code>/<code>TEMP</code> 全指向实例，并让 DLL 钩 <code>SHGetKnownFolderPath</code> 重定向“文档”目录。两个手段都没达到目的：钩子报告生效，QQ 仍往真实用户目录写；实例启动后稳定弹“个人文件夹保存位置无效”。原因是 QQ 的业务数据根不来自文档目录，而是读公共文档下的 <code>UserDataInfo.ini</code>——文档目录只是配置缺失时的兜底。改了一个永不执行的分支，真正的配置仍指向共享目录，QQ 于是拒绝继续。</p>
+          <p>现在按 QQ 自己的方式取数据根（<code>QSICK_QQ_DATA_ROOT</code> 可覆盖），并在创建实例时授权。QQ 客户端本身支持多开，共用同一个配置好的数据根是它设计内的用法。实测同时启动两个会话：都存活、各有 3 个子进程、注入握手值均为 <code>0xC0DE0001</code>，进程树没有交叉。</p>
           <p style="font-size:12px;opacity:.75">注：以上启动链路以当前 <code>src/qsick/</code> 的实现为准；仓库 <code>docs/</code> 下的早期笔记记录的是当时的结论，两者不一致时以代码为准。</p>
 
           <h3>生命周期</h3>
           <ul>
-            <li><strong>启动。</strong><code>start()</code> 拉起 <code>QQ.exe</code> 并注入 payload；状态文件记录 <code>pid</code> / <code>phase</code> / <code>qr</code> / <code>uin</code> 与 <code>transport: "pipe"</code>，账户表、自动重登与聊天页都按这套字段工作。</li>
+            <li><strong>启动。</strong><code>start()</code> 拉起 <code>QQ.exe</code> 并注入 payload；状态文件记录 <code>pid</code> / <code>phase</code> / <code>qr</code> / <code>uin</code> 与 <code>transport: "pipe"</code>，账户表、自动重登与消息页都按这套字段工作。</li>
             <li><strong>停止。</strong><code>stop()</code> 不需要分支：它按 <code>status.json</code> 里的 pid 清理<strong>整棵进程树</strong>。pipe 实例不是单进程——<code>QQ.exe</code> 会派生 gpu/utility/crashpad 子进程，只杀主 PID 会留下孤儿并保持登录态。</li>
             <li><strong>存活。</strong><code>QQ.exe</code> 是 QSICK 的子进程，父进程退出后会话也随之结束。</li>
           </ul>

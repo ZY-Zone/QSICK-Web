@@ -102,9 +102,9 @@
               <tbody>
                 <tr><td><code>/</code></td><td>仪表盘：两行状态（连接、运行时长、载荷、插件）+ 三块图表（CPU、内存、网络配置）+ 消息数</td></tr>
                 <tr><td><code>/logs</code></td><td>SSE 实时日志，按级别 / 4 个分类组 / 搜索过滤，暂停、自动滚动、复制、下载、服务端清空</td></tr>
-                <tr><td><code>/actions</code></td><td>全部 242 个动作，按内核 / 适配器 / 类别过滤，带结果可复制的 JSON 测试器</td></tr>
+                <tr><td><code>/actions</code></td><td>全部 247 个动作，按内核 / 适配器 / 类别过滤，带结果可复制的 JSON 测试器</td></tr>
                 <tr><td><code>/messages</code></td><td>消息库，支持文本/会话搜索、分页、JSON 接口；媒体由 <code>/messages/media/&lt;id&gt;/&lt;index&gt;</code> 提供</td></tr>
-                <tr><td><code>/accounts</code></td><td>实例管理：创建、启动、停止、扫码登录、踢线后自动重登</td></tr>
+                <tr><td><code>/accounts</code></td><td>账户管理：上半是 <strong>pipe session</strong>（新增、启动、关闭、删除、端口、自启动），下半是 headless 实例（已不推荐）；支持扫码登录与踢线后自动重登</td></tr>
                 <tr><td><code>/plugins</code></td><td>横向插件行：启用开关、配置 / 更新 / 卸载</td></tr>
                 <tr><td><code>/plugins/market</code></td><td>远程市场：搜索、排序、点赞、安装/更新（受 <code>plugins.allow_remote_install</code> 约束）</td></tr>
                 <tr><td><code>/network</code></td><td>OneBot 地址/端口/令牌、HTTP/WS/SSE 开关与路径、反向 WS 目标、WebUI 监听——即时生效；每条配置都归属一个实例</td></tr>
@@ -137,7 +137,7 @@
 
           <h3>实时日志与动作测试器</h3>
           <p><strong>日志页</strong>走 SSE 实时流，可按级别、4 个分类组与关键词过滤，支持暂停、自动滚动、复制、下载与服务端清空。分类下拉框按<strong>已声明的分类</strong>填充，而不是按"已经出现过的记录"：核心分类随构建注册，插件分类必须在清单里写 <code>"log": {"register": true}</code>，否则一个从不写日志的插件不会出现在筛选里。</p>
-          <p><strong>动作页</strong>列出全部 242 个动作，可按内核实现 / 适配器 / 类别过滤，并带一个 JSON 测试器——填参数、执行、结果可复制，用于在不写客户端代码的情况下验证某条链路。</p>
+          <p><strong>动作页</strong>列出全部 247 个动作，可按内核实现 / 适配器 / 类别过滤，并带一个 JSON 测试器——填参数、执行、结果可复制，用于在不写客户端代码的情况下验证某条链路。</p>
 
           <h3>登录密码与 access_token</h3>
           <p><code>webui.access_token</code> 是给脚本用的共享密钥，密码是给浏览器里的人用的。两条并存，任一通过即可访问。</p>

@@ -151,7 +151,7 @@
               </tbody>
             </table>
           </div>
-          <p>未知的 op 必须回复 <code>status != 0</code> 并附带一条可读消息，core 会把它映射为 <code>retcode 1502</code> 并继续运行。242 个动作里，<strong>74 个由内核直接支撑、永远不会到达载荷</strong>；其余 168 个是已注册但仍在等 QQ 侧线路实现的 payload op，完整清单见 <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/blob/main/docs/payload-ops.md" target="_blank" rel="noopener">docs/payload-ops.md</a>。</p>
+          <p>未知的 op 必须回复 <code>status != 0</code> 并附带一条可读消息，core 会把它映射为 <code>retcode 1502</code> 并继续运行。动作注册表现在是 <strong>247 条</strong>：<strong>79 条由内核直接支撑、永远不会到达载荷</strong>，135 条是已注册但仍在等 QQ 侧线路实现的 payload op，30 条走 <code>service_call</code> 组合、不绑定单一 op，另有 3 条已绑定 op。完整清单见 <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/blob/main/docs/payload-ops.md" target="_blank" rel="noopener">docs/payload-ops.md</a>——那张表按 <strong>op</strong> 计是 168 行，与按<strong>动作</strong>计的 247 条不是同一口径，不要互相加减。</p>
 
           <h3>事件（EVENT + cmd）</h3>
           <div class="table-wrap">

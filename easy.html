@@ -72,10 +72,10 @@
             <a class="ez-btn" href="/QSICK/docs">阅读文档</a>
           </div>
           <dl class="ez-stats">
-            <div><dt>242</dt><dd>Payload 动作</dd></div>
+            <div><dt>247</dt><dd>注册动作</dd></div>
             <div><dt>2</dt><dd>协议适配</dd></div>
             <div><dt>全覆盖</dt><dd>OneBot v11+ 覆盖<br><small>群文件 · QQ 空间 额外拓展</small></dd></div>
-            <div><dt>开发中 <small>/65</small></dt><dd>Milky API</dd></div>
+            <div><dt>25 <small>/65</small></dt><dd>Milky API 已支持</dd></div>
           </dl>
           <ul class="ez-chips">
             <li>C++ Payload</li>
@@ -106,8 +106,8 @@
 
       <div class="ez-wrap">
         <p class="ez-keywords">
-          构建版解压即用 · 原生注入 · 多协议适配 · 插件热重载 · 多实例隔离 · WebUI 面板 · 插件市场 ·
-          242 Payload 动作 · OneBot v11+ · Milky · maxStore · FastAPI · C++ Payload · 命名管道
+          构建版解压即用 · 原生注入 · 多协议适配 · 插件热重载 · 多会话隔离 · WebUI 面板 · 插件市场 ·
+          247 注册动作 · OneBot v11+ · Milky · maxStore · FastAPI · C++ Payload · 命名管道
         </p>
       </div>
     </section>
@@ -128,7 +128,7 @@
           </article>
           <article class="ez-item">
             <h3>原生注入</h3>
-            <p>C++ payload 以命名管道与跳板挂接 QQ 收发路径，242 个动作直达客户端能力。</p>
+            <p>C++ payload 以命名管道与跳板挂接 QQ 收发路径，247 个注册动作覆盖客户端能力。</p>
             <p class="ez-tags">C++ DLL · Hook · Named Pipe</p>
           </article>
           <article class="ez-item">
@@ -142,9 +142,9 @@
             <p class="ez-tags">manifest · hooks · hot reload</p>
           </article>
           <article class="ez-item">
-            <h3>多实例隔离</h3>
-            <p>headless 与 pipe 两类实例：模板硬链接、数据目录重定向、每实例独立网络配置，多账号互不干扰。</p>
-            <p class="ez-tags">headless · pipe · isolation</p>
+            <h3>多会话隔离</h3>
+            <p>pipe 会话：一份客户端重复启动，每个 session 独立进程、独立 DLL 与端口；进程级缓存按账号分，业务数据根按 QQ 自己的配置取。headless 实例已弃用，仅保留兼容。</p>
+            <p class="ez-tags">pipe · session · isolation</p>
           </article>
           <article class="ez-item">
             <h3>可观测 WebUI</h3>
@@ -171,7 +171,7 @@
               <li>命名管道 <code>qsick.&lt;pid&gt;.ctl / .evt</code></li>
               <li>32 字节帧头 + JSON 体</li>
               <li>钩子引擎与跳板，偏移表驱动</li>
-              <li>窗口隐藏、数据目录重定向</li>
+              <li>窗口隐藏、Job Object 回收</li>
             </ul>
           </article>
           <span class="ez-arch-arrow" aria-hidden="true">→</span>
@@ -216,7 +216,7 @@
         <p class="ez-strip">
           <b>帧</b> 32 B header + JSON body &nbsp;·&nbsp;
           <b>管道</b> ctl / evt &nbsp;·&nbsp;
-          <b>动作</b> 242 registered &nbsp;·&nbsp;
+          <b>动作</b> 247 registered &nbsp;·&nbsp;
           <b>协议</b> onebotv11 · milky
         </p>
         <p class="ez-more"><a href="/QSICK/docs/architecture">完整架构文档 →</a></p>
@@ -227,11 +227,11 @@
     <section class="ez-section ez-section-alt">
       <div class="ez-wrap">
         <div class="ez-statsband">
-          <div><b>242</b><span>Payload 动作</span><small>Action Registry</small></div>
+          <div><b>247</b><span>注册动作</span><small>Action Registry</small></div>
           <div><b>2</b><span>协议适配</span><small>OneBot v11+ · Milky</small></div>
           <div><b>全覆盖</b><span>OneBot v11+ 覆盖</span><small>群文件 · QQ 空间 额外拓展</small></div>
-          <div><b>开发中<em>/65</em></b><span>Milky API</span><small>In Development</small></div>
-          <div><b>2</b><span>实例类型</span><small>headless · pipe</small></div>
+          <div><b>25<em>/65</em></b><span>Milky API 已支持</span><small>Supported</small></div>
+          <div><b>1</b><span>主线形态</span><small>pipe session</small></div>
         </div>
       </div>
     </section>

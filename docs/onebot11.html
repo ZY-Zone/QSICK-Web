@@ -95,8 +95,12 @@
 <article class="docs-body">
 <h2>简介</h2>
 <p><strong>OneBot v11 是 QSICK 的默认聊天协议。</strong>内部事件本来就是 v11 形状：消息段、sender、post_type 都与标准一致，所以这条链路的转换是恒等的。现成的 OneBot v11 客户端与机器人框架通常不需要改协议代码。</p>
-<p>除标准 API 外，QSICK 的动作注册表还包含大量扩展动作（群文件、群相册、QQ 空间、互动状态、原始包等）。下表按分类列出<strong>全部 245 个注册动作</strong>（另有 3 个别名），并给出每个动作的 <code>params</code> 字段。
- 其中部分动作是 QQ 宿主能力的适配，另一部分是扩展能力；标注 <span class="badge-pill">planned</span> 的动作调用会返回未实现；最后一列为实测状态（231 支持 / 1 部分 / 11 不支持，未收录的注册表扩展标为「扩展」）。</p>
+<p>除标准 API 外，QSICK 的动作注册表还包含大量扩展动作（群文件、群相册、QQ 空间、互动状态、原始包等）。下表按分类列出<strong>全部 247 个注册动作</strong>（另有 3 个别名），并给出每个动作的 <code>params</code> 字段。
+ 其中部分动作是 QQ 宿主能力的适配，另一部分是扩展能力；标注 <span class="badge-pill">planned</span> 的动作调用会返回未实现；最后一列为实测状态（采集时点 2026-11-15：231 支持 / 1 部分 / 11 不支持，未收录的注册表扩展标为「扩展」）。</p>
+<div class="callout">
+  <svg aria-hidden="true"><use href="#i-info"/></svg>
+  <div><strong>实现状态与数量无关。</strong>标为「支持」只代表该端点通过离线或实机验证，不代表所有响应 metadata 都完整；「部分」多集中在实体字段与消息定位，「不支持」多是宿主缺 op、审批标识无换算，或另一方私有端点。</div>
+</div>
 <h2>包体格式</h2>
 <p>OneBot v11 的所有动作都走同一个 JSON 信封；HTTP 使用 <code>POST {path}</code>（另支持标准地址 <code>POST /action</code>），WebSocket 直接发送同一信封。
  事件推送方向使用事件自身的 JSON，不包 <code>params</code>。</p>
@@ -116,7 +120,7 @@ Content-Type: application/json
 <h3>WebSocket / SSE</h3>
 <p>WebSocket 同一路径升级后双向收发动作与事件；SSE 的 <code>GET {path}</code> 只推事件，动作仍走 HTTP。事件、动作的 JSON 形状与上表相同。</p>
 <h2>API 一览（245 + 3 别名）</h2>
-<p>下表列出动作名、分组、说明、请求体、参数要求与实测状态。分类是展示分组，不代表必须按该顺序调用。</p><p><strong>数量口径：</strong>站点统计的“242 Payload 动作”来自 <code>docs/payload-ops.md</code> 的清单快照；动作注册表以 <code>actions.json</code> 为准，当前为 245 条（另有 3 个兼容别名）。两者不是同一个版本的清单，实际以注册表为准。</p>
+<p>下表列出动作名、分组、说明、请求体、参数要求与实测状态。分类是展示分组，不代表必须按该顺序调用。</p><p><strong>数量口径：</strong>站点统计的“242 Payload 动作”来自 <code>docs/payload-ops.md</code> 的清单快照；动作注册表以 <code>actions.json</code> 为准，当前为 <strong>247</strong> 条（另有 3 个兼容别名；79 内核 / 135 待载荷 / 30 组合 / 3 已绑 op）；跨 NapCat 与 SnowLuma 去重的<strong>端点表</strong>是 243 项，实测 226 支持 / 1 部分 / 16 不支持。三个分母不同，不要互相加减。</p>
 <h3>系统与账号（21）</h3>
 <div class="table-wrap"><table>
 <thead><tr>
