@@ -1,0 +1,14 @@
+# 构建产物、截图、本地工具与预览图不进入版本库
+.dist/
+.shots/
+.preview/
+.tools/
+.fonts-src/
+.src-avatar.png
+*.log
+.DS_Store
+Thumbs.db
+
+__pycache__/
+*.pyc
+

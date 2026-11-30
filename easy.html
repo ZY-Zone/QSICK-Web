@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>QSICK · 节能模式 · 现代化的 QQNT API 导出工具</title>
+  <meta name="description" content="QSICK 通过原生 payload 注入接管 QQNT 收发路径，把客户端能力导出为 OneBot v11+ / Milky 协议，内置插件系统、原始消息证据库与可视化 WebUI。">
+  <meta name="keywords" content="QSICK,QQNT,OneBot,OneBot v11,Milky,QQ机器人,协议端">
+  <meta name="author" content="ZY-Zone">
+  <meta name="theme-color" content="#fbfcff">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="http://www.sickcc.online/QSICK/easy">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-mobile-web-app-title" content="QSICK">
+  <link rel="preload" href="assets/fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-sans-sc-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/easy.css">
+</head>
+<body>
+  <a class="ez-skip" href="#main">跳到主要内容</a>
+
+  <header class="ez-header">
+    <div class="ez-wrap ez-header-inner">
+      <a class="ez-brand" href="index.html" aria-label="QSICK 首页">
+        <img src="assets/img/logo.png" alt="QSICK 形象" width="32" height="32">
+        <span>QSICK</span>
+        <em>节能模式</em>
+      </a>
+      <nav class="ez-nav" aria-label="主导航">
+        <a href="#features">特性</a>
+        <a href="#architecture">架构</a>
+        <a href="index.html#about">关于</a>
+        <a href="#community">社区</a>
+        <a href="/QSICK/docs">文档</a>
+      </nav>
+      <div class="ez-actions">
+        <a class="ez-mode" href="index.html" title="恢复完整模式">恢复原状</a>
+        <details class="ez-menu">
+          <summary aria-label="打开菜单">菜单</summary>
+          <div class="ez-menu-panel">
+            <a href="#features">特性</a>
+            <a href="#architecture">架构</a>
+            <a href="index.html#about">关于</a>
+            <a href="#community">社区</a>
+            <a href="/QSICK/docs">文档</a>
+            <a href="index.html">恢复原状（完整模式）</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="ez-hero" id="top">
+      <div class="ez-wrap ez-hero-grid">
+        <div class="ez-hero-copy">
+          <p class="ez-eyebrow">NATIVE INJECTION · ONEBOT V11+ · MILKY</p>
+          <h1>QSICK<span class="ez-dot" aria-hidden="true">.</span></h1>
+          <p class="ez-sub">QQNT · API BRIDGE</p>
+          <h2>把 QQNT 的能力，<mark>导出</mark>成协议。</h2>
+          <p class="ez-lead">
+            QSICK 通过原生 payload 注入接管 QQNT 的收发路径，把客户端能力导出为 OneBot v11+ 与 Milky；
+            内置插件系统、原始消息证据库与可视化 WebUI，开箱即用地把 QQ 接进你的机器人。
+          </p>
+          <div class="ez-btns">
+            <a class="ez-btn ez-btn-primary" href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/releases" target="_blank" rel="noopener">前往下载QSICK</a>
+            <a class="ez-btn" href="/QSICK/docs">阅读文档</a>
+          </div>
+          <dl class="ez-stats">
+            <div><dt>242</dt><dd>Payload 动作</dd></div>
+            <div><dt>2</dt><dd>协议适配</dd></div>
+            <div><dt>全覆盖</dt><dd>OneBot v11+ 覆盖<br><small>群文件 · QQ 空间 额外拓展</small></dd></div>
+            <div><dt>开发中 <small>/65</small></dt><dd>Milky API</dd></div>
+          </dl>
+          <ul class="ez-chips">
+            <li>C++ Payload</li>
+            <li>Python Kernel</li>
+            <li>FastAPI</li>
+            <li>Named Pipe</li>
+            <li>WebSocket</li>
+            <li>QSICK.exe · v1.0</li>
+          </ul>
+        </div>
+
+        <aside class="ez-card" aria-label="QSICK WebUI 概览">
+          <div class="ez-card-head">
+            <span>qsick — webui dashboard</span>
+            <code>127.0.0.1:5754</code>
+          </div>
+          <div class="ez-card-body">
+            <img class="ez-avatar" src="assets/img/avatar-192.png" alt="QSICK 形象角色" width="192" height="192">
+            <ul class="ez-status">
+              <li><b>载荷注入 QQ.exe</b><span>已就绪</span></li>
+              <li><b>OneBot v11+ · WS</b><span>2 个连接</span></li>
+              <li><b>plugin: guard</b><span>running</span></li>
+            </ul>
+            <p class="ez-mono">pipe ▸ \\.\pipe\qsick.4242.ctl</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ez-wrap">
+        <p class="ez-keywords">
+          构建版解压即用 · 原生注入 · 多协议适配 · 插件热重载 · 多实例隔离 · WebUI 面板 · 插件市场 ·
+          242 Payload 动作 · OneBot v11+ · Milky · maxStore · FastAPI · C++ Payload · 命名管道
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="ez-section" id="features">
+      <div class="ez-wrap">
+        <header class="ez-section-head">
+          <p class="ez-kicker">01 — Features</p>
+          <h2>小内核，大能力</h2>
+          <p class="ez-section-lead">QSICK 把 QQNT 的真实收发路径接出来，保持轻量，同时把可控性交还给你。</p>
+        </header>
+        <div class="ez-grid ez-grid-3">
+          <article class="ez-item">
+            <h3>开箱即用</h3>
+            <p><code>QSICK.exe</code> 构建版解压即用：无需安装 Python / uv，启动器自动拉取并校验 QQNT 运行时，然后打开 WebUI。</p>
+            <p class="ez-tags">QSICK.exe · 免环境 · 自动拉取运行时</p>
+          </article>
+          <article class="ez-item">
+            <h3>原生注入</h3>
+            <p>C++ payload 以命名管道与跳板挂接 QQ 收发路径，242 个动作直达客户端能力。</p>
+            <p class="ez-tags">C++ DLL · Hook · Named Pipe</p>
+          </article>
+          <article class="ez-item">
+            <h3>多协议适配</h3>
+            <p>同一实例可同时挂 OneBot v11+ 与 Milky；OneBot 侧全覆盖，并额外拓展群文件与 QQ 空间，事件与动作按连接各自的协议独立编解码。</p>
+            <p class="ez-tags">OneBot v11+ · 群文件 · QQ 空间 · Milky v1.3</p>
+          </article>
+          <article class="ez-item">
+            <h3>插件系统</h3>
+            <p>清单 + 权限 + 生命周期钩子，支持热重载、配置界面扩展与插件市场远程安装，故障隔离到单个插件。</p>
+            <p class="ez-tags">manifest · hooks · hot reload</p>
+          </article>
+          <article class="ez-item">
+            <h3>多实例隔离</h3>
+            <p>headless 与 pipe 两类实例：模板硬链接、数据目录重定向、每实例独立网络配置，多账号互不干扰。</p>
+            <p class="ez-tags">headless · pipe · isolation</p>
+          </article>
+          <article class="ez-item">
+            <h3>可观测 WebUI</h3>
+            <p>仪表盘、手写 SVG 图表、SSE 实时日志、动作测试器与消息库，把"发生了什么"变成一眼能看懂的画面。</p>
+            <p class="ez-tags">FastAPI · SSE · SVG</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ARCHITECTURE ================= -->
+    <section class="ez-section ez-section-alt" id="architecture">
+      <div class="ez-wrap">
+        <header class="ez-section-head">
+          <p class="ez-kicker">02 — Architecture</p>
+          <h2>一条消息的旅程</h2>
+          <p class="ez-section-lead">从 QQ.exe 进程内的 payload，到 Python 内核，再到你选择的协议端。三条流水线，两个分流点，职责边界清晰。</p>
+        </header>
+        <div class="ez-arch">
+          <article class="ez-arch-node">
+            <h3>QQ.exe</h3>
+            <p class="ez-arch-sub">QSICK payload · C++</p>
+            <ul>
+              <li>命名管道 <code>qsick.&lt;pid&gt;.ctl / .evt</code></li>
+              <li>32 字节帧头 + JSON 体</li>
+              <li>钩子引擎与跳板，偏移表驱动</li>
+              <li>窗口隐藏、数据目录重定向</li>
+            </ul>
+          </article>
+          <span class="ez-arch-arrow" aria-hidden="true">→</span>
+          <article class="ez-arch-node">
+            <h3>qsick 内核</h3>
+            <p class="ez-arch-sub">Python · FastAPI</p>
+            <ul>
+              <li>实例中心 / 解码 / 插件钩子</li>
+              <li>OneBot 事件与动作注册表</li>
+              <li>maxStore 先落库再分发</li>
+              <li>网络配置按连接归属</li>
+            </ul>
+          </article>
+          <span class="ez-arch-arrow" aria-hidden="true">→</span>
+          <article class="ez-arch-node">
+            <h3>协议端</h3>
+            <p class="ez-arch-sub">HTTP · WS · SSE</p>
+            <ul>
+              <li>OneBot v11+ / Milky 双协议</li>
+              <li>反向 WebSocket 与 HTTP 动作</li>
+              <li>WebUI 面板与插件市场</li>
+              <li>Prometheus 文本指标</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ez-grid ez-grid-3 ez-pipes">
+          <article class="ez-item">
+            <h3>事件推送</h3>
+            <p>QQ 宿主 → runtime → 各连接，maxStore 先于一切裁剪保存原始 payload。</p>
+          </article>
+          <article class="ez-item">
+            <h3>动作执行</h3>
+            <p>连接 → 协议解码 → runtime.invoke，插件过滤、账号限制与发送锁都在这层。</p>
+          </article>
+          <article class="ez-item">
+            <h3>原始存储</h3>
+            <p>maxStore 是汇不是通道：没有端口，只把完整历史留在实例自己的库里。</p>
+          </article>
+        </div>
+
+        <p class="ez-strip">
+          <b>帧</b> 32 B header + JSON body &nbsp;·&nbsp;
+          <b>管道</b> ctl / evt &nbsp;·&nbsp;
+          <b>动作</b> 242 registered &nbsp;·&nbsp;
+          <b>协议</b> onebotv11 · milky
+        </p>
+        <p class="ez-more"><a href="/QSICK/docs/architecture">完整架构文档 →</a></p>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="ez-section ez-section-alt">
+      <div class="ez-wrap">
+        <div class="ez-statsband">
+          <div><b>242</b><span>Payload 动作</span><small>Action Registry</small></div>
+          <div><b>2</b><span>协议适配</span><small>OneBot v11+ · Milky</small></div>
+          <div><b>全覆盖</b><span>OneBot v11+ 覆盖</span><small>群文件 · QQ 空间 额外拓展</small></div>
+          <div><b>开发中<em>/65</em></b><span>Milky API</span><small>In Development</small></div>
+          <div><b>2</b><span>实例类型</span><small>headless · pipe</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ECOSYSTEM ================= -->
+    <section class="ez-section ez-section-alt" id="ecosystem">
+      <div class="ez-wrap">
+        <header class="ez-section-head">
+          <p class="ez-kicker">Ecosystem</p>
+          <h2>生态与入口</h2>
+          <p class="ez-section-lead">协议、面板与社区，从这里出发。</p>
+        </header>
+        <div class="ez-grid ez-grid-3">
+          <article class="ez-item">
+            <h3>生态</h3>
+            <ul class="ez-links">
+              <li><a href="/QSICK/docs/onebot11">OneBot v11+<span>全覆盖 · 群文件 / QQ 空间额外拓展</span></a></li>
+              <li><a href="/QSICK/docs/milky">Milky v1.3<span>POST /api · GET /event</span></a></li>
+              <li><a href="/QSICK/docs/maxstore">maxStore<span>原始消息证据库 · 只写消息缓存</span></a></li>
+            </ul>
+          </article>
+          <article class="ez-item">
+            <h3>工具</h3>
+            <ul class="ez-links">
+              <li><a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/releases" target="_blank" rel="noopener">前往下载QSICK<span>GitHub Releases · 版本与更新</span></a></li>
+              <li><a href="/QSICK/docs/webui">WebUI 面板<span>127.0.0.1:5754 · 可视化配置</span></a></li>
+              <li><a href="http://sickcc.online/QSICK/plugins-market" target="_blank" rel="noopener">插件市场<span>搜索 · 安装 · 更新</span></a></li>
+              <li><a href="/QSICK/docs/quickstart">运行时<span>QQNT 9.9.33 · 一键拉取</span></a></li>
+            </ul>
+          </article>
+          <article class="ez-item">
+            <h3>社区</h3>
+            <ul class="ez-links">
+              <li><a href="https://qm.qq.com/q/IDnnkW9eSs" target="_blank" rel="noopener">QQ 交流群<span>问题反馈与更新通知</span></a></li>
+              <li><a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge" target="_blank" rel="noopener">GitHub 仓库<span>ZY-Zone / QSICK--QQ_NT-Bridge</span></a></li>
+              <li><a href="https://github.com/ZY-Zone" target="_blank" rel="noopener">GitHub 组织<span>ZY-Zone · 更多项目</span></a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMMUNITY ================= -->
+    <section class="ez-section" id="community">
+      <div class="ez-wrap">
+        <div class="ez-community">
+          <div>
+            <p class="ez-kicker">Join the community</p>
+            <h2>把 QQNT 接进你的机器人</h2>
+            <p>遇到问题、想提需求、或者只是想看看别人用 QSICK 做了什么——来群里聊聊。更新通知、实机测试结果与踩坑记录也会同步到社区。</p>
+            <div class="ez-btns">
+              <a class="ez-btn ez-btn-primary" href="https://qm.qq.com/q/IDnnkW9eSs" target="_blank" rel="noopener">加入 QQ 群</a>
+              <a class="ez-btn" href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge" target="_blank" rel="noopener">GitHub 仓库</a>
+            </div>
+          </div>
+          <img src="assets/img/character-stand.png" alt="QSICK 形象角色" width="280" height="604" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DISCLAIMER ================= -->
+    <section class="ez-section ez-section-alt" id="disclaimer">
+      <div class="ez-wrap">
+        <div class="ez-notice">
+          <h2>使用前请阅读免责声明</h2>
+          <ul>
+            <li>QSICK 会向 <code>QQ.exe</code> 注入代码并接管其收发路径，这可能违反腾讯用户协议，并导致账号被限制、封禁或永久终止。</li>
+            <li>仅限学习与研究。请使用<strong>一次性账号</strong>，不要在主力账号或公用机器上运行。</li>
+            <li>源码以 <strong>LICENSE for QSICK</strong>（有限再分发 · 非商业）授权；<code>qsick_payload.dll</code> 为专有二进制组件，不在该许可证范围内，仅随 QSICK 分发且仅限非商业用途。</li>
+          </ul>
+          <p class="ez-more"><a href="index.html#disclaimer">查看完整免责声明 →</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ez-footer">
+    <div class="ez-wrap">
+      <div class="ez-footer-grid">
+        <div>
+          <a class="ez-brand" href="index.html">
+            <img src="assets/img/logo.png" alt="QSICK 形象" width="32" height="32">
+            <span>QSICK</span>
+          </a>
+          <p>现代化的 QQNT API 导出工具。通过原生注入把 QQNT 的收发能力导出为 OneBot v11+ / Milky，附带插件系统与可视化 WebUI。</p>
+          <p class="ez-tags">LICENSE for QSICK · C++ / Python · OneBot v11+ · Milky</p>
+        </div>
+        <div>
+          <h3>项目</h3>
+          <ul class="ez-links">
+            <li><a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge" target="_blank" rel="noopener">GitHub 仓库</a></li>
+            <li><a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/releases" target="_blank" rel="noopener">前往下载QSICK</a></li>
+            <li><a href="/QSICK/docs">文档</a></li>
+            <li><a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/commits/main" target="_blank" rel="noopener">更新日志</a></li>
+            <li><a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/issues" target="_blank" rel="noopener">问题反馈</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>资源</h3>
+          <ul class="ez-links">
+            <li><a href="/QSICK/docs/quickstart">安装与启动</a></li>
+            <li><a href="/QSICK/docs/payload">Payload 动作清单</a></li>
+            <li><a href="http://sickcc.online/QSICK/plugins-market" target="_blank" rel="noopener">插件市场</a></li>
+            <li><a href="/QSICK/docs/webui">WebUI 文档</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>关于</h3>
+          <ul class="ez-links">
+            <li><a href="index.html#about">关于 QSICK</a></li>
+            <li><a href="index.html#disclaimer">免责声明</a></li>
+            <li><a href="index.html#license">许可证</a></li>
+            <li><a href="https://qm.qq.com/q/IDnnkW9eSs" target="_blank" rel="noopener">QQ 交流群</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ez-footer-bottom">
+        <p>© 2026 QSICK · ZY-Zone. 本站与腾讯公司无关；QQ 与腾讯是各自权利人的商标。源码以 LICENSE for QSICK（有限再分发 · 非商业）授权，<code>qsick_payload.dll</code> 为专有组件。</p>
+        <p class="ez-mono">节能模式 · 无动效 / 无毛玻璃 / 纯静态</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <title>架构 · QSICK 文档</title>
+  <meta name="description" content="从 QQ.exe 到协议端的完整链路：多实例数据流、消息与动作流水线、失败时的姿态。">
+  <link rel="canonical" href="https://www.sickcc.online/QSICK/docs/architecture">
+  <link rel="icon" type="image/png" href="/QSICK/assets/img/favicon-32.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("qsick-theme") || "light";
+        document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/QSICK/assets/css/docs.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+</svg>
+<div class="docs-overlay" id="docsOverlay"></div>
+<div class="docs-shell">
+<aside class="docs-side" id="docsSide" aria-label="文档目录">
+  <div class="docs-brand-row">
+    <a class="docs-brand" href="/QSICK/docs"><img src="/QSICK/assets/img/logo.png" alt="" width="28" height="28"><span>QSICK</span><em>文档</em></a>
+    <button class="docs-close" id="docsClose" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <label class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+    <input id="docsSearch" type="search" placeholder="搜索文档" autocomplete="off" spellcheck="false">
+    <kbd>Ctrl K</kbd>
+  </label>
+  <nav class="docs-nav" aria-label="文档目录">
+    <a class="docs-nav-top" href="/QSICK/docs">文档首页</a>
+    <details class="docs-group">
+      <summary>快速开始</summary>
+      <a class="" href="/QSICK/docs/quickstart" data-title="快速开始 构建版 QSICK.exe 解压即用，或源码运行 start.bat；mock 模式仅供开发者测试。">安装与启动</a>
+    </details>
+    <details class="docs-group">
+      <summary>内核</summary>
+      <a class="active" href="/QSICK/docs/architecture" data-title="架构 从 QQ.exe 到协议端的完整链路：多实例数据流、消息与动作流水线、失败时的姿态。">架构</a>
+      <a class="" href="/QSICK/docs/instances" data-title="实例 只介绍当前推荐的 pipe session：创建、模板硬链接与启动链路；headless 已弃用。">实例</a>
+    </details>
+    <details class="docs-group">
+      <summary>协议</summary>
+      <a class="" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、243 个兼容动作与 28 类事件。">OneBot v11</a>
+      <a class="" href="/QSICK/docs/milky" data-title="Milky v1.3：65 个 API、21 类事件与实测覆盖。">Milky</a>
+      <a class="" href="/QSICK/docs/maxstore" data-title="maxStore 不是聊天协议：先落原始 payload 的证据库，以及它与协议分发的关系。">maxStore</a>
+    </details>
+    <details class="docs-group">
+      <summary>扩展</summary>
+      <a class="" href="/QSICK/docs/plugins" data-title="插件 API 插件清单、权限、生命周期钩子、配置界面与远程插件市场的完整契约。">插件 API</a>
+      <a class="" href="/QSICK/docs/payload" data-title="Payload ABI 原生 payload 的帧协议、op 契约、钩子偏移表、注入与管道认证。">Payload ABI</a>
+    </details>
+    <details class="docs-group">
+      <summary>面板</summary>
+      <a class="" href="/QSICK/docs/webui" data-title="WebUI FastAPI + Jinja2 面板：仪表盘、实时日志、动作测试器与登录鉴权。">WebUI</a>
+    </details>
+    <details class="docs-group">
+      <summary>其余</summary>
+      <a class="" href="/QSICK/docs/security" data-title="安全 使用 QSICK 前的安全提醒、账号与部署风险，以及责任声明。">安全</a>
+      <a class="" href="/QSICK/docs/contact" data-title="联系我们 QQ 交流群、GitHub Issues 与提问前需要准备的信息。">联系我们</a>
+    </details>
+    <p class="docs-nav-empty" id="docsEmpty">没有匹配的文档</p>
+  </nav>
+  <div class="docs-side-foot">
+    <a href="/QSICK/">← 返回官网</a>
+    <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge" target="_blank" rel="noopener">GitHub 仓库</a>
+  </div>
+</aside>
+  <div class="docs-pane">
+<header class="docs-top">
+  <button class="docs-burger" id="docsBurger" type="button" aria-label="打开文档目录" aria-controls="docsSide" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="docs-top-crumb" aria-label="位置"><a href="/QSICK/">QSICK</a><span>/</span><a href="/QSICK/docs">文档</a><span>/</span><span>架构</span></nav>
+  <div class="docs-top-links">
+    <a href="/QSICK/docs">文档首页</a>
+    <a href="/QSICK/#about">关于</a>
+    <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge" target="_blank" rel="noopener">GitHub</a>
+    <button class="docs-theme" id="docsTheme" type="button" aria-label="切换主题" title="切换主题"><svg class="docs-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="docs-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+  </div>
+</header>
+<main class="docs-main">
+  <div class="docs-content">
+<div class="docs-crumbs"><a href="/QSICK/docs">文档首页</a><span>/</span><span>架构</span></div>
+<header class="docs-head">
+  <h1>架构</h1>
+  <p class="docs-meta">约 2,829 字 · 8 分钟阅读</p>
+</header>
+<article class="docs-body">
+<p>QSICK 沿一条不可移动的分界线切开：<strong>必须跑在 <code>QQ.exe</code> 里的代码是原生实现（C++ DLL），其余全部是 Python</strong>。内联钩子、跳板与逐版本偏移留在 payload；消息语义、动作映射、插件与 WebUI 用可热重载的 Python——改字段不需要重新编译 DLL。</p>
+
+          <div class="code-block">
+            <div class="cb-bar"><span class="cb-lang">flow</span><button class="copy-code" type="button">复制</button></div>
+            <pre><code>QQ.exe（QSICK payload · C++）
+  │  命名管道  \\.\pipe\qsick.&lt;pid&gt;.ctl / .evt
+  │  帧协议    32 字节头 + JSON 体
+  ▼
+qsick 内核（Python · FastAPI）
+  ├─ 实例中心     每实例自己的消息库、处理器与网络配置
+  ├─ 事件流水线   解码 → 插件钩子 → OneBot 事件 → WebSocket / SSE
+  └─ 动作流水线   注册表 → ActionContext → transport.send(op, params) → payload</code></pre>
+          </div>
+
+          <h3>多实例：一条消息的归属</h3>
+          <p>消息处理已经从"一个全局运行时"下放到<strong>每个实例</strong>。一个实例（<code>C0</code>、<code>C1</code> …）在 QQ 侧就是一个登录的号，拥有自己的消息数据库、消息处理器与一组网络配置。</p>
+          <ul>
+            <li>QQ 宿主的事件先进入<strong>该实例</strong>的消息处理器，而不是某个全局单例。</li>
+            <li>先由 maxStore 把原始 payload 完整落盘，再按该实例每条网络配置的协议编码分发；<strong>顺序不能反</strong>——先裁剪再存，历史数据就只剩当时那个协议要的字段。</li>
+            <li>动作从哪条连接来，就属于哪个实例，归属写在配置上，因此动作不需要 <code>account</code> 字段。</li>
+          </ul>
+
+          <h3>消息流水线</h3>
+          <div class="code-block">
+            <div class="cb-bar"><span class="cb-lang">pipeline</span><button class="copy-code" type="button">复制</button></div>
+            <pre><code>宿主机事件
+  → HeadlessTransport.push（按实例归类，附带 instance / account）
+  → Runtime._handle
+      · login 事件        → 该实例的 LoginState
+      · message.*         → Message.from_payload
+          → PluginHost.dispatch_message（守卫可在此丢弃，最省的一步）
+          → 实例库 put（maxStore：原始 payload + 解析后字段合并）
+          → MediaResolver（rkey → URL）
+          → EventMapper.message → OneBot 事件
+      · notice / request / meta → EventMapper.map
+      · noise.*            → 仅 TRACE 日志（默认永不外发）
+  → PluginHost.dispatch_event（只读观察者）
+  → EventHub.broadcast → WebSocket / SSE 客户端</code></pre>
+          </div>
+          <ul>
+            <li><strong>先丢弃，再干活。</strong>插件在 URL 解析之前就看到 <code>Message</code>，守卫不必为一张即将被丢弃的图片去取 rkey。</li>
+            <li><strong>看不懂的是数据，不是错误。</strong>未识别的元素变成 <code>unknown</code> 段，保留原始类型与载荷；解码器永远不会把一条消息悄悄清空。</li>
+            <li><strong>噪声只进 TRACE。</strong>输入状态/正在输入事件写入 <code>Noise</code> 日志器，级别 <code>TRACE</code>；配置里的 <code>forward_noise</code> 是唯一能把它们放出来的开关。</li>
+          </ul>
+
+          <h3>动作：一个动作一个模块</h3>
+          <p><code>onebot/actions/actions.json</code> 是注册表；每条记录指名 <code>onebot/actions/&lt;类别&gt;/&lt;名称&gt;.py</code> 下的模块与实现类。加载器只导入列出的模块，因此某个动作坏掉只是一个孤立的导入错误，而不是启动失败。加一个动作只碰两个文件；把 <code>status</code> 翻一下，就是"计划中的占位"与"可用处理器"的区别。</p>
+          <div class="code-block">
+            <div class="cb-bar"><span class="cb-lang">json</span><button class="copy-code" type="button">复制</button></div>
+            <pre><code>{
+  "name": "send_group_msg",
+  "module": "message/send_group_msg",
+  "class": "SendGroupMsgAction",
+  "category": "message",
+  "status": "implemented",
+  "params": [{"name": "group_id", "kind": "int", "required": true}]
+}</code></pre>
+          </div>
+          <p>当前 <span class="badge-pill">242</span> 条目录项全部已是 <code>implemented</code>；QQ 能否真的执行由运行时判定（不支持的 op 回 <code>1502</code>）。测试用的 <code>verify_catalog()</code> 会检查每条 JSON 都有模块、有类，并且真的覆写了 <code>run()</code>。</p>
+
+          <h3>动作分发与失败姿态</h3>
+          <p>一次调用的路径是：OneBot 请求 → <code>runtime.invoke</code> → <code>ActionRegistry.dispatch</code> → <code>ActionContext.call(op)</code> → <code>transport.send(op, params)</code> → payload 在 QQ 侧执行 → JSON 结果。<code>ActionContext</code> 是处理器唯一能碰到的面：transport、config、store、rkey、媒体解析器与登录状态。处理器从不直接接触管道或 payload，因此可以对着 <code>MockTransport</code> 测试。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">情况</th><th scope="col">返回</th></tr></thead>
+              <tbody>
+                <tr><td>动作名未知</td><td><code>retcode 1404</code></td></tr>
+                <tr><td>计划中但尚未接线</td><td><code>retcode 1405</code>，附提示</td></tr>
+                <tr><td>参数非法</td><td><code>retcode 1400</code></td></tr>
+                <tr><td>处理器抛异常</td><td><code>retcode 1500</code>，带堆栈记日志</td></tr>
+                <tr><td>payload 侧不支持该 op</td><td><code>retcode 1502</code>，由传输层上报</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>失败时的姿态：能局部失败的不要升级成全局失败，能明确报错的不要静默跳过。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">失败</th><th scope="col">行为</th></tr></thead>
+              <tbody>
+                <tr><td>payload 缺失 / 管道不存在</td><td>启动报错，附上期望路径与环境变量</td></tr>
+                <tr><td>payload 中途死掉</td><td>transport 推送 <code>runtime.closed</code>，记日志并继续提供 WebUI</td></tr>
+                <tr><td>某个事件处理器抛异常</td><td>记日志、跳过该事件、循环继续</td></tr>
+                <tr><td>某个插件抛异常</td><td>记日志、该事件跳过该插件、其它插件照常</td></tr>
+                <tr><td>某个 WS 客户端很慢</td><td>它的队列丢掉最旧帧；其它客户端不受影响</td></tr>
+                <tr><td>rkey 刷新失败</td><td>回落到静态/env 值，再不行媒体 URL 留空（id 保留）</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>一条不能让步的约束</h3>
+          <div class="callout warn">
+            <svg aria-hidden="true"><use href="#i-warning"/></svg>
+            <div><strong>动作必须经过 <code>runtime.invoke</code>。</strong>插件过滤、账号级出入限制、只读缓存与发送串行化全在它的入口。绕开它直接把调用转给宿主，core 插件的封禁就形同虚设——而从外面完全看不出来。</div>
+          </div>
+
+          <h3>反向 WebSocket、认证与持久化</h3>
+          <ul>
+            <li><strong>反向 WebSocket。</strong><code>onebot.reverse_ws_urls</code> 让 QSICK 成为拨号方：发送 <code>X-Self-ID</code>、<code>X-Client-Role: Universal</code>，配置了令牌则再发 <code>Authorization: Bearer &lt;token&gt;</code>。连上之后的行为与入站 WS 一致——发生命周期事件、收动作、发事件；重连按 URL 各自退避，失败不会波及 HTTP/WS 监听器。</li>
+            <li><strong>认证。</strong>HTTP / WS / SSE 用 <code>secrets.compare_digest</code> 比对 <code>onebot.access_token</code>；反向 WS 在 <code>Authorization</code> 头里发送同一个令牌。管道认证另有三种模式（<code>random</code> / <code>fixed</code> / <code>none</code>），细节见 Payload ABI。</li>
+            <li><strong>持久化。</strong>每个实例一个库：<code>data/instances/C1/messages.db</code>，后端是 maxStore。每条 payload 落两个粒度——整包 JSON（<code>raw_json</code>）与按 JSON 指针摊平的字段表（<code>raw_frames</code>）。冗余是刻意的：整包保证能原样还回去，摊平表保证字段改名、嵌套加深之后旧数据仍能按路径取出来。</li>
+          </ul>
+</article>
+<nav class="docs-pager" aria-label="上一篇 / 下一篇">
+  <a href="/QSICK/docs/quickstart"><span>上一篇</span>快速开始</a>
+  <a class="next" href="/QSICK/docs/instances"><span>下一篇</span>实例</a>
+</nav>
+<footer class="docs-foot"><a href="/QSICK/">返回官网</a><span>·</span><a href="/QSICK/#disclaimer">免责声明</a></footer>
+  </div>
+  <aside class="docs-toc" id="docsToc" aria-label="页面导航">
+    <p class="docs-toc-title">页面导航</p>
+    <nav class="docs-toc-nav" id="docsTocNav"></nav>
+  </aside>
+</main>
+  </div>
+</div>
+<script src="/QSICK/assets/js/docs.js" defer></script>
+</body>
+</html>
