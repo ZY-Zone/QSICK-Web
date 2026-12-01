@@ -218,15 +218,6 @@
             </table>
           </div>
           <p><code>session_dir</code> 默认为 <code>%TEMP%\qsick\sessions</code>，必须对 QSICK 与 QQ 进程都可写。令牌不匹配时表现为 <code>status = -2</code>、<code>msg = "nonce mismatch"</code>；core 会把它作为传输错误上报，而不是无限重试。管道按 PID 划分且仅限本地，它们保护的是机器，而不是管道本身。</p>
-
-          <h3>锁定的 QQNT 版本</h3>
-          <p>QSICK 瞄准<strong>一个官方 QQNT 版本：9.9.33-52230（x64）</strong>。它不修改、也不重新分发 QQ；启动器会检查已安装的客户端，必要时下载那个官方安装包（URL + SHA-256）。</p>
-          <div class="code-block">
-            <div class="cb-bar"><span class="cb-lang">bash</span><button class="copy-code" type="button">复制</button></div>
-            <pre><code>uv run qsick-launcher --check      # ready / version_mismatch / not_installed
-uv run qsick-launcher --download &lt;下载目录&gt;</code></pre>
-          </div>
-          <p>偏移来自该版本，并在 <code>offsets.json</code> 中标记为 <code>unverified</code>——它是对照 NapCat 的表交叉取得的，还没在真实客户端上验证。只在一次性账号上设置 <code>QSICK_ALLOW_UNVERIFIED=1</code> 抓包测试，成功后再把 <code>verified</code> 翻成真。分发的 DLL 是静态链接（<code>/MT</code>）：只导入 <code>KERNEL32.dll</code> 与 <code>ADVAPI32.dll</code>，因此不需要安装 VC++ 运行库；本次构建的版本与 SHA-256 记录在 <code>BUILD.txt</code>，可用 <code>Get-FileHash</code> 校验。</p>
 </article>
 <nav class="docs-pager" aria-label="上一篇 / 下一篇">
   <a href="/QSICK/docs/plugins"><span>上一篇</span>插件 API</a>
