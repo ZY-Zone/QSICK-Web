@@ -94,7 +94,7 @@
 </header>
 <article class="docs-body">
 <h2>简介</h2>
-<div class="callout warn"><svg aria-hidden="true"><use href="#i-warning"/></svg><div><strong>Milky v1.3 覆盖会随实机验证变化。</strong>本页状态为 2026-11-25 实测结果：65 个 API 中 <strong>25 支持 / 14 部分 / 26 不支持</strong>；21 类事件中 <strong>12 支持 / 7 部分 / 2 不支持</strong>。部分与不支持项目会明确失败或缺少字段，不会伪造成功。</div></div>
+<div class="callout warn"><svg aria-hidden="true"><use href="#i-warning"/></svg><div><strong>Milky v1.3 覆盖会随实机验证变化。</strong>本页状态为 2026-12-01 实测结果：65 个 API 中 <strong>27 支持 / 14 部分 / 24 不支持</strong>；21 类事件中 <strong>12 支持 / 7 部分 / 2 不支持</strong>。部分与不支持项目会明确失败或缺少字段，不会伪造成功。</div></div>
 <p>Milky v1.3 使用 <code>POST /api/{api}</code> 调用动作、<code>GET /event</code> 接收事件。下面按规范分类列出 <strong>全部 65 个 API</strong> 的请求字段、响应 <code>data</code> 字段与当前实现状态。请求体与参数要求按实测对齐，响应 <code>data</code> 字段按 Milky 1.3 规范整理，状态列为实测结果。</p>
 <h2>包体格式</h2>
 <h3>请求</h3>
@@ -134,8 +134,8 @@ Content-Type: application/json
 <tr><td><code>set_nickname</code></td><td>设置 QQ 账号昵称（自 v1.1 起）</td><td><code class="csv-body">{&quot;new_nickname&quot;:&lt;string&gt;}</code><br><span class="docs-dim">new_nickname(必需)</span></td><td><code>{}</code></td><td title="否（底层 op 未实现：set_qq_profile）"><span class="status-pill no">不支持</span></td></tr>
 <tr><td><code>set_bio</code></td><td>设置 QQ 账号个性签名（自 v1.1 起）</td><td><code class="csv-body">{&quot;new_bio&quot;:&lt;string&gt;}</code><br><span class="docs-dim">new_bio(必需)</span></td><td><code>{}</code></td><td title="否（底层 op 未实现：set_qq_profile）"><span class="status-pill no">不支持</span></td></tr>
 <tr><td><code>get_custom_face_url_list</code></td><td>获取自定义表情 URL 列表（自 v1.1 起）</td><td><code class="csv-body">{}</code><br><span class="docs-dim">无参数（传 {}）</span></td><td><code title="自定义表情 URL 列表">urls</code><span class="ptype">string[]</span></td><td title="否（底层 op 未实现：fetch_custom_face）；实测：否：宿主 Unsupported operation: fetch_custom_face"><span class="status-pill no">不支持</span></td></tr>
-<tr><td><code>get_cookies</code></td><td>获取 Cookies</td><td><code class="csv-body">{&quot;domain&quot;:&lt;string&gt;}</code><br><span class="docs-dim">domain(必需)</span></td><td><code title="域名对应的 Cookies 字符串">cookies</code><span class="ptype">string</span></td><td title="否（宿主声明该能力不可用：cookies）；实测：否：需要带签名的 HTTPS 调用，无进程内等价实现"><span class="status-pill no">不支持</span></td></tr>
-<tr><td><code>get_csrf_token</code></td><td>获取 CSRF Token</td><td><code class="csv-body">{}</code><br><span class="docs-dim">无参数（传 {}）</span></td><td><code title="CSRF Token">csrf_token</code><span class="ptype">string</span></td><td title="否（宿主声明该能力不可用：cookies）；实测：否：同 cookies（错误文案复用了 cookies 的说明）"><span class="status-pill no">不支持</span></td></tr>
+<tr><td><code>get_cookies</code></td><td>获取 Cookies</td><td><code class="csv-body">{&quot;domain&quot;:&lt;string&gt;}</code><br><span class="docs-dim">domain(必需)</span></td><td><code title="域名对应的 Cookies 字符串">cookies</code><span class="ptype">string</span></td><td title="是（按 domain 取 cookie：clientKey→ptlogin2→jar；2026-12-01 实机 user.qzone.qq.com 13 个、qun.qq.com 11 个，含 skey/p_skey）"><span class="status-pill ok">支持</span></td></tr>
+<tr><td><code>get_csrf_token</code></td><td>获取 CSRF Token</td><td><code class="csv-body">{}</code><br><span class="docs-dim">无参数（传 {}）</span></td><td><code title="CSRF Token">csrf_token</code><span class="ptype">string</span></td><td title="是（h5.qzone.qq.com 的 skey → hash33；2026-12-01 实机 token=3403663）"><span class="status-pill ok">支持</span></td></tr>
 </tbody></table></div>
 <h3>消息 API（9）</h3>
 <div class="table-wrap"><table>
