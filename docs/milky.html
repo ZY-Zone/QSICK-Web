@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff">
   <title>Milky · QSICK 文档</title>
-  <meta name="description" content="Milky v1.3：65 个 API、21 类事件；57/65 个 API 已接通与已知限制。">
+  <meta name="description" content="Milky v1.3：65 个 API、21 类事件；62/65 个 API 已接通与已知限制。">
   <link rel="canonical" href="https://www.sickcc.online/QSICK/docs/milky">
   <link rel="icon" type="image/png" href="/QSICK/assets/img/favicon-32.png">
   <script>
@@ -50,7 +50,7 @@
     <details class="docs-group">
       <summary>协议</summary>
       <a class="" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、243 个兼容动作与 28 类事件。">OneBot v11</a>
-      <a class="active" href="/QSICK/docs/milky" data-title="Milky v1.3：65 个 API、21 类事件；57/65 已接通。">Milky</a>
+      <a class="active" href="/QSICK/docs/milky" data-title="Milky v1.3：65 个 API、21 类事件；62/65 已接通。">Milky</a>
       <a class="" href="/QSICK/docs/maxstore" data-title="maxStore 不是聊天协议：先落原始 payload 的证据库，以及它与协议分发的关系。">maxStore</a>
     </details>
     <details class="docs-group">
@@ -90,11 +90,11 @@
 <div class="docs-crumbs"><a href="/QSICK/docs">文档首页</a><span>/</span><span>Milky</span></div>
 <header class="docs-head">
   <h1>Milky</h1>
-  <p class="docs-meta">约 8,097 字 · 21 分钟阅读</p>
+  <p class="docs-meta">约 8,093 字 · 21 分钟阅读</p>
 </header>
 <article class="docs-body">
 <h2>简介</h2>
-<div class="callout"><svg aria-hidden="true"><use href="#i-info"/></svg><div><strong>Milky v1.3 已接通 57/65 个 API。</strong>其中 48 个静态映射、8 个按参数选动作、1 个本地返回；实测结果与剩余缺口见下方「已知限制」，遇到问题欢迎到 <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈。</div></div>
+<div class="callout"><svg aria-hidden="true"><use href="#i-info"/></svg><div><strong>Milky v1.3 已接通 62/65 个 API。</strong>其中 48 个静态映射、13 个按参数选动作、1 个本地返回；实测结果与剩余缺口见下方「已知限制」，遇到问题欢迎到 <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈。</div></div>
 <p>Milky v1.3 使用 <code>POST /api/{api}</code> 调用动作、<code>GET /event</code> 接收事件。下面按规范分类列出 <strong>全部 65 个 API</strong> 的请求字段、响应 <code>data</code> 字段与当前实现状态。字段表来自 Milky 1.3 规范；状态来自 QSICK 适配器。</p>
 <h2>包体格式</h2>
 <h3>请求</h3>
@@ -197,11 +197,11 @@ Content-Type: application/json
 <tr><td><code>quit_group</code></td><td>退出群</td><td><code title="群号">group_id</code><span class="ptype">int64</span></td><td><code>{}</code></td><td><span class="status-pill ok" title="已支持：名字与字段能对上，底层动作可用">支持</span></td></tr>
 <tr><td><code>send_group_message_reaction</code></td><td>发送群消息表情回应</td><td><code title="群号">group_id</code><span class="ptype">int64</span><br><code title="要回应的消息序列号">message_seq</code><span class="ptype">int64</span><br><code title="发送的回应的表情 ID">reaction</code><span class="ptype">string</span><br><code title="发送的回应类型，可能值：face emoji，默认值：face">reaction_typev1.2</code><span class="ptype">enum</span><br><code title="是否添加表情，false 表示取消，默认值：true">is_add</code><span class="ptype">boolean</span></td><td><code>{}</code></td><td><span class="status-pill ok" title="已支持：名字与字段能对上，底层动作可用">支持</span></td></tr>
 <tr><td><code>send_group_nudge</code></td><td>发送群戳一戳</td><td><code title="群号">group_id</code><span class="ptype">int64</span><br><code title="被戳的群成员 QQ 号">user_id</code><span class="ptype">int64</span></td><td><code>{}</code></td><td><span class="status-pill ok" title="已支持：名字与字段能对上，底层动作可用">支持</span></td></tr>
-<tr><td><code>get_group_notifications</code></td><td>获取群通知列表</td><td><code title="起始通知序列号">start_notification_seq</code><span class="ptype">int64?</span><br><code title="true 表示只获取被过滤（由风险账号发起）的通知，false 表示只获取未被过滤的通知，默认值：false">is_filtered</code><span class="ptype">boolean</span><br><code title="获取的最大通知数量，默认值：20">limit</code><span class="ptype">int32</span></td><td><code title="获取到的群通知（notification_seq 降序排列），序列号不一定连续">notifications</code><span class="ptype">GroupNotification[]</span><br><code title="下一页起始通知序列号">next_notification_seq</code><span class="ptype">int64?</span></td><td><span class="status-pill no" title="明确失败：返回值形状不同：内部按 flag 组织，Milky 要 notification_seq">不支持</span></td></tr>
-<tr><td><code>accept_group_request</code></td><td>同意入群/邀请他人入群请求</td><td><code title="请求对应的通知序列号">notification_seq</code><span class="ptype">int64</span><br><code title="请求对应的通知类型，可能值：join_request invited_join_request">notification_type</code><span class="ptype">enum</span><br><code title="请求所在的群号">group_id</code><span class="ptype">int64</span><br><code title="是否是被过滤的请求，默认值：false">is_filtered</code><span class="ptype">boolean</span></td><td><code>{}</code></td><td><span class="status-pill no" title="明确失败：Milky 用 notification_seq，内部用 flag，没有换算关系">不支持</span></td></tr>
-<tr><td><code>reject_group_request</code></td><td>拒绝入群/邀请他人入群请求</td><td><code title="请求对应的通知序列号">notification_seq</code><span class="ptype">int64</span><br><code title="请求对应的通知类型，可能值：join_request invited_join_request">notification_type</code><span class="ptype">enum</span><br><code title="请求所在的群号">group_id</code><span class="ptype">int64</span><br><code title="是否是被过滤的请求，默认值：false">is_filtered</code><span class="ptype">boolean</span><br><code title="拒绝理由">reason</code><span class="ptype">string?</span></td><td><code>{}</code></td><td><span class="status-pill no" title="明确失败：同上：notification_seq 与 flag 不是同一个东西">不支持</span></td></tr>
-<tr><td><code>accept_group_invitation</code></td><td>同意他人邀请自身入群</td><td><code title="群号">group_id</code><span class="ptype">int64</span><br><code title="邀请序列号">invitation_seq</code><span class="ptype">int64</span></td><td><code>{}</code></td><td><span class="status-pill no" title="明确失败：同上">不支持</span></td></tr>
-<tr><td><code>reject_group_invitation</code></td><td>拒绝他人邀请自身入群</td><td><code title="群号">group_id</code><span class="ptype">int64</span><br><code title="邀请序列号">invitation_seq</code><span class="ptype">int64</span></td><td><code>{}</code></td><td><span class="status-pill no" title="明确失败：同上">不支持</span></td></tr>
+<tr><td><code>get_group_notifications</code></td><td>获取群通知列表</td><td><code title="起始通知序列号">start_notification_seq</code><span class="ptype">int64?</span><br><code title="true 表示只获取被过滤（由风险账号发起）的通知，false 表示只获取未被过滤的通知，默认值：false">is_filtered</code><span class="ptype">boolean</span><br><code title="获取的最大通知数量，默认值：20">limit</code><span class="ptype">int32</span></td><td><code title="获取到的群通知（notification_seq 降序排列），序列号不一定连续">notifications</code><span class="ptype">GroupNotification[]</span><br><code title="下一页起始通知序列号">next_notification_seq</code><span class="ptype">int64?</span></td><td><span class="status-pill ok" title="已支持：按参数选择内部动作">支持</span></td></tr>
+<tr><td><code>accept_group_request</code></td><td>同意入群/邀请他人入群请求</td><td><code title="请求对应的通知序列号">notification_seq</code><span class="ptype">int64</span><br><code title="请求对应的通知类型，可能值：join_request invited_join_request">notification_type</code><span class="ptype">enum</span><br><code title="请求所在的群号">group_id</code><span class="ptype">int64</span><br><code title="是否是被过滤的请求，默认值：false">is_filtered</code><span class="ptype">boolean</span></td><td><code>{}</code></td><td><span class="status-pill ok" title="已支持：按参数选择内部动作">支持</span></td></tr>
+<tr><td><code>reject_group_request</code></td><td>拒绝入群/邀请他人入群请求</td><td><code title="请求对应的通知序列号">notification_seq</code><span class="ptype">int64</span><br><code title="请求对应的通知类型，可能值：join_request invited_join_request">notification_type</code><span class="ptype">enum</span><br><code title="请求所在的群号">group_id</code><span class="ptype">int64</span><br><code title="是否是被过滤的请求，默认值：false">is_filtered</code><span class="ptype">boolean</span><br><code title="拒绝理由">reason</code><span class="ptype">string?</span></td><td><code>{}</code></td><td><span class="status-pill ok" title="已支持：按参数选择内部动作">支持</span></td></tr>
+<tr><td><code>accept_group_invitation</code></td><td>同意他人邀请自身入群</td><td><code title="群号">group_id</code><span class="ptype">int64</span><br><code title="邀请序列号">invitation_seq</code><span class="ptype">int64</span></td><td><code>{}</code></td><td><span class="status-pill ok" title="已支持：按参数选择内部动作">支持</span></td></tr>
+<tr><td><code>reject_group_invitation</code></td><td>拒绝他人邀请自身入群</td><td><code title="群号">group_id</code><span class="ptype">int64</span><br><code title="邀请序列号">invitation_seq</code><span class="ptype">int64</span></td><td><code>{}</code></td><td><span class="status-pill ok" title="已支持：按参数选择内部动作">支持</span></td></tr>
 </tbody></table></div>
 <h3>文件 API（12）</h3>
 <div class="table-wrap"><table>
