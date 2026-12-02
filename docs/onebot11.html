@@ -95,6 +95,24 @@
 <article class="docs-body">
 <h2>简介</h2>
 <p><strong>OneBot v11 是 QSICK 的默认聊天协议。</strong>内部事件本来就是 v11 形状：消息段、sender、post_type 都与标准一致，所以这条链路的转换是恒等的。现成的 OneBot v11 客户端与机器人框架通常不需要改协议代码。</p>
+<h3>发送消息段</h3>
+<p><code>send_msg</code> / <code>send_group_msg</code> / <code>send_private_msg</code> 支持的消息段（真机验证于 2026-12-02）：</p>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">消息段</th><th scope="col">状态</th><th scope="col">说明</th></tr></thead>
+  <tbody>
+    <tr><td>text / at / face / reply</td><td>支持</td><td></td></tr>
+    <tr><td>image / file</td><td>支持</td><td>由 QQ 内核在上传阶段处理</td></tr>
+    <tr><td>json / xml / forward</td><td>支持</td><td>原样透传</td></tr>
+    <tr><td>record</td><td>支持</td><td>接受 silk；其它音频格式需要带 <code>ntsilk_s16le</code> 的 ffmpeg（<code>QSICK_FFMPEG</code>）</td></tr>
+    <tr><td>video</td><td>支持</td><td>自动生成首帧封面</td></tr>
+    <tr><td>dice / rps</td><td>支持</td><td>骰子、猜拳</td></tr>
+    <tr><td>location</td><td>支持</td><td>带 <code>lat</code>/<code>lng</code> 时生成地图卡片</td></tr>
+    <tr><td>contact</td><td>支持</td><td>推荐好友或群</td></tr>
+    <tr><td>mface</td><td>需 key</td><td>商城表情，<code>key</code> 需从收到的表情段中取得</td></tr>
+    <tr><td>music</td><td>需签名服务</td><td>设置 <code>QSICK_MUSIC_SIGN_URL</code> 后可用</td></tr>
+  </tbody>
+</table></div>
+
 <p>除标准 API 外，QSICK 的动作注册表还包含大量扩展动作（群文件、群相册、QQ 空间、互动状态、原始包等）。下表按分类列出<strong>全部 247 个注册动作</strong>（另有 3 个别名），并给出每个动作的 <code>params</code> 字段。
  其中部分动作是 QQ 宿主能力的适配，另一部分是扩展能力；标注 <span class="badge-pill">planned</span> 的动作调用会返回未实现；最后一列为实测状态（采集时点 2026-11-15：231 支持 / 1 部分 / 11 不支持，未收录的注册表扩展标为「扩展」）。</p>
 <div class="callout">
