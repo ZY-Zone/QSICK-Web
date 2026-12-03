@@ -192,6 +192,12 @@
     <p class="docs-toc-title">页面导航</p>
     <nav class="docs-toc-nav" id="docsTocNav"></nav>
   </aside>
+  <section class="card">
+    <div class="card-head"><h2>输入状态推送</h2><span class="sub">通用</span></div>
+    <p>设置页「通用 → 启动与转发」里的<strong>转发输入状态</strong>开关默认关闭。打开后 OneBot 客户端会收到
+    <code>notice/notify</code> + <code>sub_type=input_status</code>：<code>event_type</code>
+    1=对方正在输入、2=停止、3=正在说话；号码由服务端的 uid→uin 表解析，解析不出的事件会被丢弃。</p>
+  </section>
 </main>
   </div>
 </div>
