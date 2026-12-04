@@ -27,10 +27,10 @@ PORT = int(os.environ.get("QSICK_SITE_PORT", "8790"))
 ROOT = os.path.realpath(os.environ.get("QSICK_SITE_ROOT", "/opt/qsick-site/site"))
 PREFIX = os.environ.get("QSICK_SITE_PREFIX", "/QSICK").rstrip("/") or "/QSICK"
 #: 文档中心：/QSICK/docs 与 /QSICK/docs/<slug>，对外不带 .html。
-DOC_SLUGS = {"quickstart", "architecture", "instances", "onebot11", "milky", "maxstore",
-             "plugins", "payload", "webui", "security", "contact"}
+DOC_SLUGS = {"manager", "source", "build", "architecture", "instances", "onebot11", "milky",
+             "maxstore", "plugins", "payload", "webui", "security", "contact"}
 #: 旧地址仍可访问：协议层已拆成三份独立文档。
-DOC_ALIASES = {"protocols": "onebot11"}
+DOC_ALIASES = {"protocols": "onebot11", "quickstart": "manager"}
 
 MIME_FIX = {
     ".html": "text/html; charset=utf-8",

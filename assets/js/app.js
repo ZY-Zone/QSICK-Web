@@ -372,7 +372,9 @@
     { title: "生态与入口", desc: "OneBot v11、Milky、maxStore、WebUI 与插件市场", href: "index.html#ecosystem", tag: "首页" },
     { title: "社区", desc: "QQ 交流群、GitHub 仓库与组织", href: "index.html#community", tag: "首页" },
     // 文档
-    { title: "安装与启动", desc: "构建版 QSICK.exe 解压即用，或走 start.bat + uv 源码运行", href: "/QSICK/docs/quickstart", tag: "文档" },
+    { title: "QSICKmanager（推荐）", desc: "单文件启动器：向导里装好 QSICK 与 QQ 客户端，之后一键启动", href: "/QSICK/docs/manager", tag: "文档" },
+          { title: "源码运行", desc: "克隆仓库 + start.bat，需要 Python 3.12+ 与 uv", href: "/QSICK/docs/source", tag: "文档" },
+          { title: "构建运行", desc: "构建版 QSICK.exe 解压即用，更新时整包替换", href: "/QSICK/docs/build", tag: "文档" },
     { title: "前往下载QSICK", desc: "QSICK 构建版 · GitHub Releases", href: "https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/releases", tag: "外部" },
     { title: "架构 · 多实例", desc: "实例中心、消息归属、各实例独立的库与网络配置", href: "/QSICK/docs/architecture", tag: "文档" },
     { title: "架构 · 消息流水线", desc: "事件先进库再分发，动作必须经过 runtime.invoke", href: "/QSICK/docs/architecture", tag: "文档" },
