@@ -51,7 +51,7 @@
     </details>
     <details class="docs-group" open>
       <summary>协议</summary>
-      <a class="" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 242 个动作的全覆盖说明。">OneBot v11</a>
+      <a class="" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 250 个动作的全覆盖说明。">OneBot v11</a>
       <a class="active" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、57/65 API 覆盖与已知限制。">Milky</a>
       <a class="" href="/QSICK/docs/maxstore" data-title="maxStore 不是聊天协议：先落原始 payload 的证据库，以及它与协议分发的关系。">maxStore</a>
     </details>
@@ -92,12 +92,12 @@
 <div class="docs-crumbs"><a href="/QSICK/docs">文档首页</a><span>/</span><span>Milky</span></div>
 <header class="docs-head">
   <h1>Milky</h1>
-  <p class="docs-meta">约 8,164 字 · 21 分钟阅读</p>
+  <p class="docs-meta">约 8,477 字 · 22 分钟阅读</p>
 </header>
 <article class="docs-body">
 <h2>简介</h2>
-<div class="callout"><svg aria-hidden="true"><use href="#i-info"/></svg><div><strong>Milky v1.3 的 65 个 API：35 个完全可用、15 个部分可用、15 个不可用。</strong>按适配器口径（名字与字段能对上）是 62/65 接通，但<strong>接通不等于能用</strong>——本页状态列按实测结论标注，悬停可看具体差距；剩余缺口见下方「已知限制」，遇到问题欢迎到 <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈。</div></div>
-<p>Milky v1.3 使用 <code>POST /api/{api}</code> 调用动作、<code>GET /event</code> 接收事件。下面按规范分类列出 <strong>全部 65 个 API</strong> 的请求字段、响应 <code>data</code> 字段与当前实现状态。字段表来自 Milky 1.3 规范；状态列来自实机实测与适配器核对，不是“名字对上了”就算数。</p>
+<div class="callout"><svg aria-hidden="true"><use href="#i-info"/></svg><div><strong>Milky v1.3 的 65 个 API：61 个可直接执行、1 个由适配器本地回答（get_impl_info）、1 个缺动作（persist_group_file）、2 个按设计不支持。</strong>另有 QSICK 自己的 2 个元动作（action_list / event_list）。按适配器口径（名字与字段能对上）是 63/65 接通，但<strong>接通不等于能用</strong>——本页状态列按实测结论标注，悬停可看具体差距；剩余缺口见下方「已知限制」，遇到问题欢迎到 <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈。</div></div>
+<p>Milky v1.3 使用 <code>POST /api/{api}</code> 调用动作、<code>GET /event</code> 接收事件。下面按规范分类列出 <strong>全部 65 个 API</strong>（另加 2 个元动作） 的请求字段、响应 <code>data</code> 字段与当前实现状态。字段表来自 Milky 1.3 规范；状态列来自实机实测与适配器核对，不是“名字对上了”就算数。</p>
 <h2>包体格式</h2>
 <h3>请求</h3>
 <div class="code-block"><div class="cb-bar"><span class="cb-lang">http</span><button class="copy-code" type="button">复制</button></div><pre><code>POST /api/send_group_message HTTP/1.1
@@ -112,6 +112,15 @@ Content-Type: application/json
 <div class="code-block"><div class="cb-bar"><span class="cb-lang">json</span><button class="copy-code" type="button">复制</button></div><pre><code>{"event_type": "message_receive", "time": 1700000000, "self_id": 10001, "data": { }}</code></pre></div>
 <h2>API 一览（65）</h2>
 <p>字段名后的 <code>?</code> 表示规范标记为可选。行内“不支持”表示当前适配器不会硬翻参数，而是明确告诉调用方缺失的能力，具体原因可把鼠标停在徽标上查看。<strong>“支持”只代表名字与字段能对上，不代表底层和返回字段全部可用。</strong></p>
+<h3>元动作（2）</h3>
+<p>除规范规定的 65 个 API 外，QSICK 还提供两个自描述动作，调用方式与其他 API 相同，请求体为空对象：</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">API</th><th scope="col">说明</th><th scope="col">请求体</th><th scope="col">data</th></tr></thead>
+<tbody>
+<tr><td><code>action_list</code></td><td>列出当前协议端可用的全部 API 名（含 action_list 与 event_list）</td><td><code>{}</code></td><td><code>{actions: string[], count: int}</code></td></tr>
+<tr><td><code>event_list</code></td><td>列出当前协议端会发出的全部事件（event_type）</td><td><code>{}</code></td><td><code>{events: string[], count: int}</code></td></tr>
+</tbody>
+</table></div>
 <h3>系统 API（17）</h3>
 <div class="table-wrap"><table>
 <thead><tr>

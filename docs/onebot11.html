@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff">
   <title>OneBot v11 · QSICK 文档</title>
-  <meta name="description" content="默认聊天协议：HTTP / WebSocket / SSE、事件与 242 个动作的全覆盖说明。">
+  <meta name="description" content="默认聊天协议：HTTP / WebSocket / SSE、事件与 250 个动作的全覆盖说明。">
   <link rel="canonical" href="https://www.sickcc.online/QSICK/docs/onebot11">
   <link rel="icon" type="image/png" href="/QSICK/assets/img/favicon-32.png">
   <script>
@@ -51,7 +51,7 @@
     </details>
     <details class="docs-group" open>
       <summary>协议</summary>
-      <a class="active" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 242 个动作的全覆盖说明。">OneBot v11</a>
+      <a class="active" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 250 个动作的全覆盖说明。">OneBot v11</a>
       <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、57/65 API 覆盖与已知限制。">Milky</a>
       <a class="" href="/QSICK/docs/maxstore" data-title="maxStore 不是聊天协议：先落原始 payload 的证据库，以及它与协议分发的关系。">maxStore</a>
     </details>
@@ -92,7 +92,7 @@
 <div class="docs-crumbs"><a href="/QSICK/docs">文档首页</a><span>/</span><span>OneBot v11</span></div>
 <header class="docs-head">
   <h1>OneBot v11</h1>
-  <p class="docs-meta">约 48,618 字 · 122 分钟阅读</p>
+  <p class="docs-meta">约 48,826 字 · 123 分钟阅读</p>
 </header>
 <article class="docs-body">
 <h2>简介</h2>
@@ -115,7 +115,7 @@
   </tbody>
 </table></div>
 
-<p>除标准 API 外，QSICK 的动作注册表还包含大量扩展动作（群文件、群相册、QQ 空间、互动状态、原始包等）。下表按分类列出<strong>全部 248 个注册动作</strong>（另有 7 个兼容别名），并给出每个动作的 <code>params</code> 字段。
+<p>除标准 API 外，QSICK 的动作注册表还包含大量扩展动作（群文件、群相册、QQ 空间、互动状态、原始包等）。下表按分类列出<strong>全部 250 个注册动作</strong>（另有 7 个兼容别名），并给出每个动作的 <code>params</code> 字段。
  其中部分动作是 QQ 宿主能力的适配，另一部分是扩展能力；标注 <span class="badge-pill">planned</span> 的动作调用会返回未实现；最后一列为实测状态（口径日期 2026-12-03：231 支持 / 1 部分 / 11 不支持，未收录的注册表扩展标为「扩展」）。</p>
 <div class="callout">
   <svg aria-hidden="true"><use href="#i-info"/></svg>
@@ -139,8 +139,17 @@ Content-Type: application/json
 <p>失败时 <code>status</code> 为 <code>failed</code>，<code>retcode</code> 为非 0，<code>data</code> 可以为 <code>null</code>；不得把失败当成功。</p>
 <h3>WebSocket / SSE</h3>
 <p>WebSocket 同一路径升级后双向收发动作与事件；SSE 的 <code>GET {path}</code> 只推事件，动作仍走 HTTP。事件、动作的 JSON 形状与上表相同。</p>
-<h2>API 一览（248 + 7 别名）</h2>
-<p>下表列出动作名、分组、说明、请求体、参数要求与实测状态。分类是展示分组，不代表必须按该顺序调用。</p><p><strong>数量口径：</strong>站点统计的“Payload 动作”数量来自 <code>docs/payload-ops.md</code> 的清单快照；动作注册表以 <code>actions.json</code> 为准，当前为 <strong>248</strong> 条（另有 7 个兼容别名；83 内核 / 132 待载荷 / 30 组合 / 3 已绑 op）；跨 NapCat 与 SnowLuma 去重的<strong>端点表</strong>是 243 项，实测 227 支持 / 1 部分 / 15 不支持。三个分母不同，不要互相加减。</p>
+<h2>API 一览（250 + 7 别名）</h2>
+<p>下表列出动作名、分组、说明、请求体、参数要求与实测状态。分类是展示分组，不代表必须按该顺序调用。</p><p><strong>数量口径：</strong>站点统计的“Payload 动作”数量来自 <code>docs/payload-ops.md</code> 的清单快照；动作注册表以 <code>actions.json</code> 为准，当前为 <strong>250</strong> 条（另有 7 个兼容别名；83 内核 / 132 待载荷 / 30 组合 / 3 已绑 op）；跨 NapCat 与 SnowLuma 去重的<strong>端点表</strong>是 243 项，实测 227 支持 / 1 部分 / 15 不支持。三个分母不同，不要互相加减。</p>
+<h3>元动作（2）</h3>
+<p>除规范与扩展动作外，注册表还提供两个自描述动作，均无参数；<code>action_list</code> 返回的清单里也包含这两个动作本身。</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">动作</th><th scope="col">说明</th><th scope="col">参数</th><th scope="col">data</th></tr></thead>
+<tbody>
+<tr><td><code>action_list</code></td><td>列出当前运行时注册的全部动作名（含插件动作、别名与这两个元动作）</td><td>无</td><td><code>{actions: string[], count: int}</code></td></tr>
+<tr><td><code>event_list</code></td><td>列出 QSICK 会发出的全部 OneBot v11 事件名</td><td>无</td><td><code>{events: string[], count: int}</code></td></tr>
+</tbody>
+</table></div>
 <h3>系统与账号（21）</h3>
 <div class="table-wrap"><table>
 <thead><tr>
