@@ -92,36 +92,45 @@
 <div class="docs-crumbs"><a href="/QSICK/docs">文档首页</a><span>/</span><span>maxStore</span></div>
 <header class="docs-head">
   <h1>maxStore</h1>
-  <p class="docs-meta">约 629 字 · 2 分钟阅读</p>
+  <p class="docs-meta">约 815 字 · 3 分钟阅读</p>
 </header>
 <article class="docs-body">
 <h2>简介</h2>
-<p><strong>maxStore 不是聊天协议</strong>，而是 QSICK 内置的<strong>原始消息证据库</strong>。它没有端口、没有连接，也不会出现在网络配置的聊天协议下拉框里；它负责“先把完整 payload 落库，再分发”。</p>
-<p>把它放在协议文档里，是为了让“事件先进库再分发”这个次序可见；把它当聊天协议使用是错误的。</p>
+<p><strong>maxStore 不是聊天协议</strong>，而是 QSICK 内置的<strong>原始消息证据库</strong>。它没有端口、没有连接、没有 API，也不会出现在网络配置的聊天协议下拉框里；它负责在事件进入协议分发之前，把宿主给的完整 payload 落库。</p>
+<p>把 maxStore 放在“协议”文档里，是为了让“先落库、再分发”的次序可见：它不是可供客户端连接的一条协议，而是协议链路的数据底座。</p>
+
+<h2>API 与事件</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th scope="col">项目</th>
+<th scope="col">说明</th>
+</tr></thead><tbody>
+<tr><td>对外 API</td><td>无</td></tr>
+<tr><td>对外事件</td><td>无</td></tr>
+<tr><td>连接 / 端口</td><td>无（不会监听端口）</td></tr>
+<tr><td>协议注册表角色</td><td><code>store</code> 固定为 maxStore；<code>chat</code> 只列 OneBot v11 与 Milky，不能把 maxStore 选作聊天协议</td></tr>
+<tr><td>写入时机</td><td>事件进入 <code>runtime._dispatch_event</code> 的第一步，先于任何裁剪与协议编码</td></tr>
+<tr><td>存储位置</td><td>每个实例自己的消息库；随实例目录迁移</td></tr>
+<tr><td>保存内容</td><td>宿主原始 payload（含未知字段与未识别元素）以及解析后的消息实体</td></tr>
+<tr><td>读取入口</td><td>WebUI「消息」页、历史查询、排查事件/动作时的原始证据</td></tr>
+</tbody></table></div>
 
 <h2>工作方式</h2>
-<p>事件进入 <code>runtime._dispatch_event</code> 后，maxStore 先于任何裁剪，把收到的原始 payload 写入该实例自己的消息库；之后才按每条连接自己的协议编码并推送。因此历史数据里保留的是<strong>当时收到的完整字段</strong>，而不是某个协议裁剪后的形状。</p>
-
-<h2>数据范围</h2>
-<ul>
-  <li>群聊、私聊与临时会话的消息，以及消息外的原始 payload 证据。</li>
-  <li>保留未知字段与未识别元素——不是只留当前协议认识的形状。</li>
-  <li>每个实例一份独立的库，随实例目录一起迁移。</li>
-</ul>
+<p>事件进入内核后先写入 maxStore，之后才按每条连接自己的协议编码并推送。因此历史记录里保留的是<strong>当时收到的完整字段</strong>，而不是某个协议裁剪后的形状；即使某个协议的编码失败，原始记录也已经落库。</p>
 
 <h2>与协议的关系</h2>
-<p>协议注册表里 <code>store</code> 字段固定指向 maxStore，<code>chat</code> 数组只列 OneBot v11 与 Milky。WebUI 的消息页、历史查询与问题复现都依赖这份原始库。</p>
-<p>事件编码失败时，maxStore 已经完成落库；失败只影响那条协议的连接，不会影响其他客户端，也不会影响历史记录。</p>
+<p>OneBot v11 与 Milky 都是“事件 + 动作”的聊天协议；maxStore 是<strong>存储汇</strong>，不参与连接与编码。它不影响客户端收到什么形状的数据，只负责让这些数据可以回溯。</p>
+<ul>
+  <li>同一实例可以同时挂 OneBot v11 与 Milky，两者共享同一份实例库。</li>
+  <li>编码失败只影响对应协议的连接，maxStore 的写入已经完成。</li>
+  <li>不要在排查协议问题时先清库——那会同时清掉复现问题所需的原始证据。</li>
+</ul>
 
-<h2>使用与保留</h2>
-<p>在 WebUI 的「消息」页可以搜索、分页并查看原始记录；排查动作或事件时，先看原始 payload 再对照协议编码结果。</p>
-<p>库会随使用量增长，保留策略由配置里的 rotation 控制。不建议用清库来“修问题”——那会同时清掉复现问题所需的证据。</p>
+<h2>数据保留</h2>
+<p>库会随消息量增长，保留策略由配置里的 rotation 控制。日常只需要在 WebUI 的消息页搜索与翻页；需要复现问题时，以原始 payload 为准，再对照该连接的协议编码结果。</p>
 
-<div class="doc-source">
-  <svg aria-hidden="true"><use href="#i-book"/></svg>
-  <span>原文</span>
-  <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/blob/main/docs/architecture.md" target="_blank" rel="noopener">docs/architecture.md</a>
-</div>
+<div class="doc-source"><svg aria-hidden="true"><use href="#i-book"/></svg><span>相关文档</span>
+<a href="/QSICK/docs/architecture">架构：消息与动作流水线</a> · <a href="/QSICK/docs/onebot11">OneBot v11</a> · <a href="/QSICK/docs/milky">Milky</a></div>
 </article>
 <nav class="docs-pager" aria-label="上一篇 / 下一篇">
   <a href="/QSICK/docs/milky"><span>上一篇</span>Milky</a>
