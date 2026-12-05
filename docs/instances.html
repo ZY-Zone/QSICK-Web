@@ -111,7 +111,7 @@ Content-Type: application/json</code></pre>
             <svg aria-hidden="true"><use href="#i-info"/></svg>
             <div><strong>两个端口，别混。</strong><code>port</code> 是下次启动要用的号，<code>nowport</code> 是进程<em>实际</em>绑定的号，没在跑时为 <code>0</code>。改了运行中会话的端口只写进配置、下次启动才生效——DLL 的监听由 <code>QsickStartHttp(port)</code> 一次性创建，没有停止或重绑。所以探测必须用 <code>nowport</code>，否则会把健康的会话报成已停止。</div>
           </div>
-          <p><del>新建实例（headless / pipe 类型选择）</del> 已不推荐；旧入口仍保留，仅供兼容旧脚本。</p>
+          <p><del>新建实例（headless / pipe 类型选择）</del> 入口已从 WebUI 移除；<code>/accounts</code> 现在只管理 pipe session。</p>
 
           <h3>多实例：分开缓存，共用数据根</h3>
           <p>早先试过把 <code>APPDATA</code>/<code>LOCALAPPDATA</code>/<code>TEMP</code> 全指向实例，并让 DLL 钩 <code>SHGetKnownFolderPath</code> 重定向“文档”目录。两个手段都没达到目的：钩子报告生效，QQ 仍往真实用户目录写；实例启动后稳定弹“个人文件夹保存位置无效”。原因是 QQ 的业务数据根不来自文档目录，而是读公共文档下的 <code>UserDataInfo.ini</code>——文档目录只是配置缺失时的兜底。改了一个永不执行的分支，真正的配置仍指向共享目录，QQ 于是拒绝继续。</p>
