@@ -41,7 +41,7 @@
     <details class="docs-group" open>
       <summary>快速开始</summary>
       <a class="active" href="/QSICK/docs/manager" data-title="QSICKmanager 推荐方式：下载单文件启动器，向导里完成环境检查、拉取 QSICK 源码与 QQ 客户端，之后一键启动 / 更新。">QSICKmanager（推荐）</a>
-      <a class="" href="/QSICK/docs/source" data-title="源码运行 需要 Python 3.12+ 与 uv：克隆仓库、start.bat 首次初始化，适合改代码与追新。">源码运行</a>
+      <a class="" href="/QSICK/docs/source" data-title="源码运行 需要 uv（由它管理 Python 3.12+）与 Git：克隆仓库、start.bat 首次初始化，适合改代码与追新。">源码运行</a>
       <a class="" href="/QSICK/docs/build" data-title="构建运行 构建版 QSICK.exe 解压即用，不需要 Python / uv / Node；更新时整包替换。">构建运行</a>
     </details>
     <details class="docs-group" open>
@@ -99,7 +99,7 @@
 <h2>为什么先看启动器</h2>
 <p><strong>QSICKmanager 是推荐的使用方式。</strong>它是一个单文件 EXE（约 13 MB），把「检查环境 → 拉取 QSICK → 准备 QQ 客户端 → 启动」串成一个向导；不需要你提前装好 Python、uv 或 Node。</p>
 <ul>
-  <li><strong>首启向导：</strong>Python、uv、QSICK、QQ 客户端、更新检查、依赖库六步逐项检查，缺什么就地补什么。</li>
+  <li><strong>首启向导：</strong>uv、Python、QSICK、QQ 客户端、更新检查、依赖库六步逐项检查，缺什么就地补什么。</li>
   <li><strong>源码形态安装：</strong>QSICK 以 <code>git clone</code> 落到你选的目录（其下创建 <code>QSICK\</code>），之后照常源码运行；也支持直接选择已有的 QSICK 目录。</li>
   <li><strong>客户端来源可选：</strong>项目服务器、GitHub 直连、gh-proxy（v4 / v6 / 主站）三种通道，或指定本地安装包。</li>
   <li><strong>日常管理：</strong>启动、停止、重启、更新检查、控制台与内嵌 WebUI 都在主窗口；启动器拉起的 QSICK 会随启动器一起退出。</li>
@@ -115,7 +115,7 @@
 <h2>首次启动</h2>
 <ol>
   <li><strong>选安装目录：</strong>向导第一屏选择上级目录，启动器会在其下创建 <code>QSICK\</code>；也可以点「选择已有 QSICK 目录」复用现有源码。</li>
-  <li><strong>环境检查：</strong>依次检查 Python、uv、QSICK、QQ 客户端、更新、依赖库六个节点，每一步都带进度与修复入口。</li>
+  <li><strong>环境检查：</strong>依次检查 uv、Python、QSICK、QQ 客户端、更新、依赖库六个节点，每一步都带进度与修复入口。</li>
   <li><strong>拉取 QSICK：</strong>默认 <code>git clone</code> 源码并 <code>uv sync</code>；需要代理时在 QSICK 这一步的「下载源」里选 gh-proxy 通道。</li>
   <li><strong>准备 QQ 客户端：</strong>约 300 MB 的安装包按 5 段并行下载，解包后约 1.1 GB；也可选用本地已有的 QQNT 安装包。</li>
   <li><strong>更新检查：</strong>检查本地 commit 与远端差异；没有更新可以「跳过更新」直接进主窗口。</li>
