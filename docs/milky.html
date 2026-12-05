@@ -92,12 +92,12 @@
 <div class="docs-crumbs"><a href="/QSICK/docs">文档首页</a><span>/</span><span>Milky</span></div>
 <header class="docs-head">
   <h1>Milky</h1>
-  <p class="docs-meta">约 8,190 字 · 21 分钟阅读</p>
+  <p class="docs-meta">约 8,433 字 · 22 分钟阅读</p>
 </header>
 <article class="docs-body">
 <h2>简介</h2>
 <div class="callout"><svg aria-hidden="true"><use href="#i-info"/></svg><div><strong>Milky v1.3 的 65 个 API：48 个完全可用、15 个部分可用、2 个不可用。</strong>按适配器口径（名字与字段能对上）是 64/65 接通，但<strong>接通不等于能用</strong>——本页状态列按实测结论标注，悬停可看具体差距；剩余缺口见下方「已知限制」，遇到问题欢迎到 <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈。</div></div>
-<p>Milky v1.3 使用 <code>POST /api/{api}</code> 调用动作、<code>GET /event</code> 接收事件。下面按规范分类列出 <strong>全部 65 个 API</strong> 的请求字段、响应 <code>data</code> 字段与当前实现状态。字段表来自 Milky 1.3 规范；状态列来自实机实测与适配器核对，不是“名字对上了”就算数。</p>
+<p>Milky v1.3 使用 <code>POST /api/{api}</code> 调用动作、<code>GET /event</code> 接收事件。下面按规范分类列出 <strong>全部 65 个 API</strong> 的请求字段、响应 <code>data</code> 字段与当前实现状态。另有 <code>action_list</code> 与 <code>event_list</code> 两个元动作，见下方「元动作」。字段表来自 Milky 1.3 规范；状态列来自实机实测与适配器核对，不是“名字对上了”就算数。</p>
 <h2>包体格式</h2>
 <h3>请求</h3>
 <div class="code-block"><div class="cb-bar"><span class="cb-lang">http</span><button class="copy-code" type="button">复制</button></div><pre><code>POST /api/send_group_message HTTP/1.1
@@ -226,6 +226,18 @@ Content-Type: application/json
 <tr><td><code>create_group_folder</code></td><td>创建群文件夹</td><td><code title="群号">group_id</code><span class="ptype">int64</span><br><code title="文件夹名称">folder_name</code><span class="ptype">string</span></td><td><code title="文件夹 ID">folder_id</code><span class="ptype">string</span></td><td><span class="status-pill ok" title="实测可用：从创建响应提取唯一真实 folder_id，缺失或歧义明确失败且不重复创建；离线测试通过；待实机">支持</span></td></tr>
 <tr><td><code>rename_group_folder</code></td><td>重命名群文件夹</td><td><code title="群号">group_id</code><span class="ptype">int64</span><br><code title="文件夹 ID">folder_id</code><span class="ptype">string</span><br><code title="新文件夹名">new_folder_name</code><span class="ptype">string</span></td><td><code>{}</code></td><td><span class="status-pill ok" title="实测可用：已对接 group.folder.rename 及 new_folder_name 参数；离线测试通过；待实机">支持</span></td></tr>
 <tr><td><code>delete_group_folder</code></td><td>删除群文件夹</td><td><code title="群号">group_id</code><span class="ptype">int64</span><br><code title="文件夹 ID">folder_id</code><span class="ptype">string</span></td><td><code>{}</code></td><td><span class="status-pill ok" title="实测可用">支持</span></td></tr>
+</tbody></table></div>
+<h2>元动作（2）</h2>
+<p>除规范的 65 个 API 外，Milky 端还提供两个自描述动作，请求体均为空对象；<code>action_list</code> 的结果也包含这两个元动作本身。</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th scope="col">API</th>
+<th scope="col">说明</th>
+<th scope="col">请求体</th>
+<th scope="col">响应 data 字段</th>
+</tr></thead><tbody>
+<tr><td><code>action_list</code></td><td>列出当前 Milky 端可用的全部 API 名（含两个元动作）</td><td><code>{}</code></td><td><code>actions</code><span class="ptype">string[]</span><br><code>count</code><span class="ptype">int</span></td></tr>
+<tr><td><code>event_list</code></td><td>列出 QSICK 会发出的全部 Milky 事件名</td><td><code>{}</code></td><td><code>events</code><span class="ptype">string[]</span><br><code>count</code><span class="ptype">int</span></td></tr>
 </tbody></table></div>
 <h2>事件一览</h2>
 <p>Milky 规范定义 21 类事件；下表列出规范事件与 QSICK 当前可转换的事件。字段都在 <code>data</code> 下，事件信封固定包含 <code>event_type</code>、<code>time</code>、<code>self_id</code>；拿不到的信息如实留空，不伪造。</p>
