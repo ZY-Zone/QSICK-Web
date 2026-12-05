@@ -381,7 +381,7 @@
     { title: "架构 · 动作模块", desc: "一个动作一个模块，注册表与分发", href: "/QSICK/docs/architecture", tag: "文档" },
     { title: "协议", desc: "OneBot v11 / Milky / maxStore 三份实现与覆盖情况", href: "/QSICK/docs/onebot11", tag: "文档" },
     { title: "OneBot v11", desc: "默认聊天协议，HTTP / WebSocket / SSE 与 243 个兼容动作、28 类事件", href: "/QSICK/docs/onebot11", tag: "协议" },
-    { title: "Milky", desc: "POST /api/{api} 与 GET /event；65 个 API / 21 类事件，57/65 已接通", href: "/QSICK/docs/milky", tag: "协议" },
+    { title: "Milky", desc: "POST /api/{api} 与 GET /event；65 个 API / 21 类事件，64/65 已接通", href: "/QSICK/docs/milky", tag: "协议" },
     { title: "maxStore", desc: "原始消息证据库：先落库再分发，保留全部原始 payload", href: "/QSICK/docs/maxstore", tag: "协议" },
     { title: "插件 API", desc: "basic.json 清单、权限、生命周期钩子与配置界面", href: "/QSICK/docs/plugins", tag: "文档" },
     { title: "插件市场", desc: "搜索、安装、更新远程插件；受 allow_remote_install 约束", href: "/QSICK/docs/plugins", tag: "插件" },

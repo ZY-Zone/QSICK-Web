@@ -52,7 +52,7 @@
     <details class="docs-group" open>
       <summary>协议</summary>
       <a class="" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 250 个动作的全覆盖说明。">OneBot v11</a>
-      <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、57/65 API 覆盖与已知限制。">Milky</a>
+      <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、64/65 API 覆盖与已知限制。">Milky</a>
       <a class="" href="/QSICK/docs/maxstore" data-title="maxStore 不是聊天协议：先落原始 payload 的证据库，以及它与协议分发的关系。">maxStore</a>
     </details>
     <details class="docs-group" open>
@@ -107,7 +107,7 @@
 
 <h2>首次启动会做什么</h2>
 <ol>
-  <li>校验 <code>headlessClient\Pipe\</code> 下的 <code>wrapper.node</code> / <code>package.json</code> / <code>major.node</code>。</li>
+  <li>校验 <code>runtime\</code> 下的 <code>wrapper.node</code> / <code>package.json</code> / <code>major.node</code>。</li>
   <li>缺失时按「GitHub 官方安装包（5 秒探测）→ 项目发布服务器」的顺序下载约 1.1 GB 客户端，独立 cmd 窗口显示进度。</li>
   <li>完成后自动打开 <code>http://127.0.0.1:5754/</code>；重复启动只打开浏览器，不会起第二份。</li>
 </ol>
@@ -134,7 +134,7 @@ QSICK.exe --fetch-runtime --force  :: 强制重下</code></pre>
 </div>
 
 <h2>更新</h2>
-<p>构建版没有增量更新：下载新版构建包后，保留 <code>headlessClient\</code>、<code>data\</code> 等目录，再覆盖程序文件即可。</p>
+<p>构建版没有增量更新：下载新版构建包后，保留 <code>runtime\</code>、<code>data\</code>、<code>headlessClient\</code> 等目录，再覆盖程序文件即可。</p>
 
 <h2>启动之后</h2>
 <p>WebUI 地址是 <code>http://127.0.0.1:5754/</code>。密码与 token 的设置方式见 <a href="/QSICK/docs/manager">QSICKmanager</a> 页的「启动之后」。</p>

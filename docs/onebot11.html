@@ -52,7 +52,7 @@
     <details class="docs-group" open>
       <summary>协议</summary>
       <a class="active" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 250 个动作的全覆盖说明。">OneBot v11</a>
-      <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、57/65 API 覆盖与已知限制。">Milky</a>
+      <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、64/65 API 覆盖与已知限制。">Milky</a>
       <a class="" href="/QSICK/docs/maxstore" data-title="maxStore 不是聊天协议：先落原始 payload 的证据库，以及它与协议分发的关系。">maxStore</a>
     </details>
     <details class="docs-group" open>
@@ -92,7 +92,7 @@
 <div class="docs-crumbs"><a href="/QSICK/docs">文档首页</a><span>/</span><span>OneBot v11</span></div>
 <header class="docs-head">
   <h1>OneBot v11</h1>
-  <p class="docs-meta">约 48,826 字 · 123 分钟阅读</p>
+  <p class="docs-meta">约 48,822 字 · 123 分钟阅读</p>
 </header>
 <article class="docs-body">
 <h2>简介</h2>
@@ -116,7 +116,7 @@
 </table></div>
 
 <p>除标准 API 外，QSICK 的动作注册表还包含大量扩展动作（群文件、群相册、QQ 空间、互动状态、原始包等）。下表按分类列出<strong>全部 250 个注册动作</strong>（另有 7 个兼容别名），并给出每个动作的 <code>params</code> 字段。
- 其中部分动作是 QQ 宿主能力的适配，另一部分是扩展能力；标注 <span class="badge-pill">planned</span> 的动作调用会返回未实现；最后一列为实测状态（口径日期 2026-12-03：231 支持 / 1 部分 / 11 不支持，未收录的注册表扩展标为「扩展」）。</p>
+ 其中部分动作是 QQ 宿主能力的适配，另一部分是扩展能力；标注 <span class="badge-pill">planned</span> 的动作调用会返回未实现；最后一列为实测状态（口径日期 2026-12-05：231 支持 / 1 部分 / 11 不支持，未收录的注册表扩展标为「扩展」）。</p>
 <div class="callout">
   <svg aria-hidden="true"><use href="#i-info"/></svg>
   <div><strong>实现状态与数量无关。</strong>标为「支持」只代表该端点通过离线或实机验证，不代表所有响应 metadata 都完整；「部分」多集中在实体字段与消息定位，「不支持」多是宿主缺 op、审批标识无换算，或另一方私有端点。</div>
@@ -140,7 +140,7 @@ Content-Type: application/json
 <h3>WebSocket / SSE</h3>
 <p>WebSocket 同一路径升级后双向收发动作与事件；SSE 的 <code>GET {path}</code> 只推事件，动作仍走 HTTP。事件、动作的 JSON 形状与上表相同。</p>
 <h2>API 一览（250 + 7 别名）</h2>
-<p>下表列出动作名、分组、说明、请求体、参数要求与实测状态。分类是展示分组，不代表必须按该顺序调用。</p><p><strong>数量口径：</strong>站点统计的“Payload 动作”数量来自 <code>docs/payload-ops.md</code> 的清单快照；动作注册表以 <code>actions.json</code> 为准，当前为 <strong>250</strong> 条（另有 7 个兼容别名；83 内核 / 132 待载荷 / 30 组合 / 3 已绑 op）；跨 NapCat 与 SnowLuma 去重的<strong>端点表</strong>是 243 项，实测 227 支持 / 1 部分 / 15 不支持。三个分母不同，不要互相加减。</p>
+<p>下表列出动作名、分组、说明、请求体、参数要求与实测状态。分类是展示分组，不代表必须按该顺序调用。</p><p><strong>数量口径：</strong>站点统计的“Payload 动作”数量来自 <code>docs/payload-ops.md</code> 的清单快照；动作注册表以 <code>actions.json</code> 为准，当前为 <strong>250</strong> 条（另有 7 个兼容别名；83 内核 / 132 待载荷 / 30 组合 / 3 已绑 op）；跨 NapCat 与 SnowLuma 去重的<strong>端点表</strong>是 243 项，实测 231 支持 / 1 部分 / 11 不支持。三个分母不同，不要互相加减。</p>
 <h3>元动作（2）</h3>
 <p>除规范与扩展动作外，注册表还提供两个自描述动作，均无参数；<code>action_list</code> 返回的清单里也包含这两个动作本身。</p>
 <div class="table-wrap"><table>
@@ -218,7 +218,7 @@ Content-Type: application/json
 <tr><td><code>get_profile_like</code></td><td>获取资料点赞</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;int64:QQ号&gt;,&quot;start&quot;:&lt;int64|string&gt;,&quot;count&quot;:&lt;int64|string&gt;}</code><br><span class="docs-dim">user_id(可选)；start(可选)；count(可选)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>get_recent_contact</code></td><td>获取最近会话</td><td><code class="csv-body">{&quot;count&quot;:&lt;int64|string&gt;}</code><br><span class="docs-dim">count(可选)</span></td><td title="是（2026-12-03 实机 ok / 151 ms；修复了传输层 list_fields 漏登记 recent.contacts 别名导致的恒定 1502 invalid payload）；备注：SnowLuma 为占位实现"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>get_stranger_info</code></td><td>获取陌生人信息</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;int64:QQ号&gt;,&quot;no_cache&quot;:&lt;bool|string&gt;}</code><br><span class="docs-dim">user_id(必需)；no_cache(可选，仅NapCat)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
-<tr><td><code>get_unidirectional_friend_list</code></td><td>获取单向好友列表</td><td><code class="csv-body">{}</code><br><span class="docs-dim">无参数（传 {}）</span></td><td title="否（2026-12-03 实机：需要自定义命令名 MQUpdateSvc_com_qq_ti.web.OidbSvc.0xe17_0 + proto 内套 JSON，现有 OIDB 通道拼不出该服务前缀；返回 UNSUPPORTED 并给出原因，不返回空列表冒充实现）"><span class="status-pill no">不支持</span></td></tr>
+<tr><td><code>get_unidirectional_friend_list</code></td><td>获取单向好友列表</td><td><code class="csv-body">{}</code><br><span class="docs-dim">无参数（传 {}）</span></td><td title="是（2026-12-05 实机：自定义 OIDB 0xE17_0 已打通，返回 4 条单向好友）"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>send_like</code></td><td>点赞</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;int64:QQ号&gt;,&quot;times&quot;:&lt;int64|string&gt;}</code><br><span class="docs-dim">user_id(必需)；times(可选)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>set_doubt_friends_add_request</code></td><td>处理可疑好友申请</td><td><code class="csv-body">{&quot;flag&quot;:&lt;string&gt;,&quot;approve&quot;:&lt;bool&gt;}</code><br><span class="docs-dim">flag(必需)；approve(可选)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>set_friend_remark</code></td><td>设置好友备注</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;int64:QQ号&gt;,&quot;remark&quot;:&lt;string&gt;}</code><br><span class="docs-dim">user_id(必需)；remark(必需)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
@@ -233,7 +233,7 @@ Content-Type: application/json
 <th scope="col">参数（params 字段）</th><th scope="col">QSICK 状态</th>
 </tr></thead><tbody>
 <tr><td><code>_del_group_notice</code></td><td>删除群公告</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;notice_id&quot;:&lt;string&gt;,&quot;fid&quot;:&lt;string&gt;}</code><br><span class="docs-dim">group_id(必需)；notice_id(必需·NapCat；可选·SnowLuma)；fid(可选，仅SnowLuma)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
-<tr><td><code>_get_group_notice</code></td><td>获取群公告</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;int64:QQ号&gt;}</code><br><span class="docs-dim">group_id(必需)</span></td><td title="否（2026-12-01 实测 1502：群公告 HTTP 未实现；cookie 已可取）"><span class="status-pill no">不支持</span></td></tr>
+<tr><td><code>_get_group_notice</code></td><td>获取群公告</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;int64:QQ号&gt;}</code><br><span class="docs-dim">group_id(必需)</span></td><td title="是（2026-12-05 实机：群公告列表返回 6 条，图片公告发布/删除通过）"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>_send_group_notice</code></td><td>发送群公告</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;content&quot;:&lt;string&gt;,&quot;image&quot;:&lt;string&gt;,&quot;pinned&quot;:&lt;int64|string&gt;,&quot;type&quot;:&lt;int64|string&gt;,&quot;confirm_required&quot;:&lt;int64|string&gt;,&quot;is_show_edit_card&quot;:&lt;int64|string&gt;,&quot;tip_window_type&quot;:&lt;int64|string&gt;,&quot;send_to_new_members&quot;:&lt;bool&gt;}</code><br><span class="docs-dim">group_id(必需)；content(必需)；image(可选)；pinned(可选)；type(可选)；confirm_required(可选)；is_show_edit_card(可选)；tip_window_type(可选)；send_to_new_members(可选，仅SnowLuma)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>cancel_group_todo</code></td><td>取消群待办</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;string|int64&gt;,&quot;message_id&quot;:&lt;int64&gt;,&quot;message_seq&quot;:&lt;string&gt;}</code><br><span class="docs-dim">group_id(必需)；message_id(可选·NapCat；必需·SnowLuma)；message_seq(可选，仅NapCat)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>complete_group_todo</code></td><td>完成群待办</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;string|int64&gt;,&quot;message_id&quot;:&lt;int64&gt;,&quot;message_seq&quot;:&lt;string&gt;}</code><br><span class="docs-dim">group_id(必需)；message_id(可选·NapCat；必需·SnowLuma)；message_seq(可选，仅NapCat)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
@@ -499,7 +499,7 @@ Content-Type: application/json
 <tr><td><code>get_ai_record</code></td><td>生成 AI 语音</td><td><code class="csv-body">{&quot;character&quot;:&lt;string&gt;,&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;text&quot;:&lt;string&gt;,&quot;chat_type&quot;:&lt;int64&gt;}</code><br><span class="docs-dim">character(必需)；group_id(必需)；text(必需)；chat_type(可选，仅SnowLuma)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>get_clientkey</code></td><td>获取ClientKey</td><td><code class="csv-body">{}</code><br><span class="docs-dim">无参数（传 {}）</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>get_collection_list</code></td><td>获取收藏列表</td><td><code class="csv-body">{&quot;category&quot;:&lt;string|int64&gt;,&quot;count&quot;:&lt;string|int64&gt;}</code><br><span class="docs-dim">category(必需·NapCat；可选·SnowLuma)；count(可选)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
-<tr><td><code>get_essence_msg_list</code></td><td>获取群精华消息</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;int64:QQ号&gt;}</code><br><span class="docs-dim">group_id(必需)</span></td><td title="否（客户端拒绝列出精华：errCode 5；设/取消可用，列不出）"><span class="status-pill no">不支持</span></td></tr>
+<tr><td><code>get_essence_msg_list</code></td><td>获取群精华消息</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;int64:QQ号&gt;}</code><br><span class="docs-dim">group_id(必需)</span></td><td title="是（2026-12-05 实机：qun.qq.com 群 1059586487 返回 24 条精华）"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>get_fileset_id</code></td><td>获取文件集 ID</td><td><code class="csv-body">{&quot;share_code&quot;:&lt;string&gt;}</code><br><span class="docs-dim">share_code(必需)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>get_fileset_info</code></td><td>获取文件集信息</td><td><code class="csv-body">{&quot;fileset_id&quot;:&lt;string&gt;}</code><br><span class="docs-dim">fileset_id(必需)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>get_group_todo_list</code></td><td>获取群待办列表</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;int64:QQ号&gt;}</code><br><span class="docs-dim">group_id(必需)</span></td><td title="是；备注：仅 SnowLuma 提供：NapCat 未实现"><span class="status-pill ok">支持</span></td></tr>
@@ -522,7 +522,7 @@ Content-Type: application/json
 <tr><td><code>send_tuwen_ark</code></td><td>发送图文 Ark 卡片（私聊/群聊）</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;int64:QQ号&gt;,&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;title&quot;:&lt;string&gt;,&quot;desc&quot;:&lt;string&gt;,&quot;summary&quot;:&lt;string&gt;,&quot;preview_url&quot;:&lt;string&gt;,&quot;jump_url&quot;:&lt;string&gt;}</code><br><span class="docs-dim">user_id(可选)；group_id(可选)；title(必需)；desc(必需)；summary(可选)；preview_url(可选)；jump_url(必需)</span></td><td title="是；备注：仅 SnowLuma 提供（图文 Ark）：NapCat 未实现"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>set_essence_msg</code></td><td>设置精华消息</td><td><code class="csv-body">{&quot;message_id&quot;:&lt;int64|string&gt;}</code><br><span class="docs-dim">message_id(必需)</span></td><td title="是（只给 message_id 即可；此前报缺 group_id/msg_seq/msg_random）"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>set_friends_category</code></td><td>移动好友到指定分组</td><td><code class="csv-body">{&quot;uin&quot;:&lt;int64:QQ号&gt;,&quot;categoryId&quot;:&lt;int64&gt;,&quot;categoryName&quot;:&lt;string&gt;}</code><br><span class="docs-dim">uin(必需)；categoryId(可选)；categoryName(可选)</span></td><td title="是；备注：仅 SnowLuma 提供（好友分组扩展）：NapCat 未实现"><span class="status-pill ok">支持</span></td></tr>
-<tr><td><code>set_group_reaction</code></td><td>群聊表情回应</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;message_id&quot;:&lt;int64&gt;,&quot;code&quot;:&lt;string&gt;,&quot;is_set&quot;:&lt;bool&gt;}</code><br><span class="docs-dim">group_id(可选)；message_id(必需)；code(必需)；is_set(可选)</span></td><td title="否（内核无 set_group_reaction：Unsupported operation）；备注：仅 SnowLuma 提供（群表情回应扩展）：NapCat 未实现；内核未实现，实机报 Unsupported operation: set_group_reaction"><span class="status-pill no">不支持</span></td></tr>
+<tr><td><code>set_group_reaction</code></td><td>群聊表情回应</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;message_id&quot;:&lt;int64&gt;,&quot;code&quot;:&lt;string&gt;,&quot;is_set&quot;:&lt;bool&gt;}</code><br><span class="docs-dim">group_id(可选)；message_id(必需)；code(必需)；is_set(可选)</span></td><td title="是（2026-12-05：实现已接到 message.emoji_like；别名映射测试通过）"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>set_qq_avatar</code></td><td>设置QQ头像</td><td><code class="csv-body">{&quot;file&quot;:&lt;string&gt;}</code><br><span class="docs-dim">file(必需)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>share_group_ex</code></td><td>分享群 Ark 卡片</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;int64:QQ号&gt;}</code><br><span class="docs-dim">group_id(必需)</span></td><td title="是；备注：仅 SnowLuma 提供（Ark 分享）：NapCat 对应已 deprecated 的 ArkShareGroup"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>share_peer</code></td><td>分享用户/群 Ark 卡片</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;int64:QQ号&gt;,&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;phone_number&quot;:&lt;string&gt;}</code><br><span class="docs-dim">user_id(可选)；group_id(可选)；phone_number(可选)</span></td><td title="是；备注：仅 SnowLuma 提供（Ark 分享）：NapCat 对应已 deprecated 的 ArkSharePeer"><span class="status-pill ok">支持</span></td></tr>
