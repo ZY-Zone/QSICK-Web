@@ -119,7 +119,7 @@ Content-Type: application/json</code></pre>
 
           <h3>生命周期</h3>
           <ul>
-            <li><strong>启动。</strong><code>start()</code> 拉起 <code>QQ.exe</code> 并注入 payload；状态文件记录 <code>pid</code> / <code>phase</code> / <code>qr</code> / <code>uin</code> 与 <code>transport: "pipe"</code>，账户表、自动重登与消息页都按这套字段工作。</li>
+            <li><strong>启动。</strong><code>start()</code> 拉起 <code>QQ.exe</code> 并注入 payload；状态文件记录 <code>pid</code> / <code>phase</code> / <code>qr</code> / <code>uin</code> 与 <code>transport: "pipe"</code>，账户表与消息页都按这套字段工作。</li>
             <li><strong>停止。</strong><code>stop()</code> 不需要分支：它按 <code>status.json</code> 里的 pid 清理<strong>整棵进程树</strong>。pipe 实例不是单进程——<code>QQ.exe</code> 会派生 gpu/utility/crashpad 子进程，只杀主 PID 会留下孤儿并保持登录态。</li>
             <li><strong>存活。</strong><code>QQ.exe</code> 是 QSICK 的子进程，父进程退出后会话也随之结束。</li>
           </ul>
