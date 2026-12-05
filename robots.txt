@@ -2,4 +2,4 @@ User-agent: *
 Allow: /QSICK/
 Disallow: /QSICK/healthz
 
-Sitemap: http://www.sickcc.online/QSICK/sitemap.xml
+Sitemap: https://www.sickcc.online/QSICK/sitemap.xml

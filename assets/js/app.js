@@ -401,7 +401,7 @@
     // 外链
     { title: "GitHub 仓库", desc: "ZY-Zone / QSICK--QQ_NT-Bridge", href: "https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge", tag: "外部" },
     { title: "QQ 交流群", desc: "问题反馈与更新通知", href: "https://qm.qq.com/q/IDnnkW9eSs", tag: "外部" },
-    { title: "插件市场", desc: "QSICK 远程插件市场", href: "http://sickcc.online/QSICK/plugins-market", tag: "外部" },
+    { title: "插件市场", desc: "QSICK 远程插件市场", href: "https://sickcc.online/QSICK/plugins-market", tag: "外部" },
   ];
 
   const overlay = $("#searchOverlay");

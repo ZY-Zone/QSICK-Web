@@ -1,8 +1,8 @@
 # QSICK 官网 · 部署说明
 
-线上地址：<http://www.sickcc.online/QSICK/>
-文档中心：<http://www.sickcc.online/QSICK/docs>
-节能模式（原简化模式）：<http://www.sickcc.online/QSICK/easy>
+线上地址：<https://www.sickcc.online/QSICK/>
+文档中心：<https://www.sickcc.online/QSICK/docs>
+节能模式（原简化模式）：<https://www.sickcc.online/QSICK/easy>
 
 仓库：<https://github.com/ZY-Zone/QSICK-Web>（作为 `QSICK--QQ_NT-Bridge` 的子模块挂在 `web/`）
 

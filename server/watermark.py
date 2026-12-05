@@ -17,7 +17,7 @@ from pathlib import Path
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 KEY = b"QSICK-Watermark"
-VALUE = b"http://www.sickcc.online/QSICK/"
+VALUE = b"https://www.sickcc.online/QSICK/"
 
 
 def _iter_chunks(data: bytes):

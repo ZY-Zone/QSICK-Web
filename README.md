@@ -2,9 +2,9 @@
 
 QSICK（QQNT API 导出工具）的官方网站与文档站源码。
 
-- 线上地址：<http://www.sickcc.online/QSICK/>
-- 文档中心：<http://www.sickcc.online/QSICK/docs>
-- 节能模式：<http://www.sickcc.online/QSICK/easy>
+- 线上地址：<https://www.sickcc.online/QSICK/>
+- 文档中心：<https://www.sickcc.online/QSICK/docs>
+- 节能模式：<https://www.sickcc.online/QSICK/easy>
 - 所属项目：[ZY-Zone/QSICK--QQ_NT-Bridge](https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge)
 - 在父仓库中的位置：`web/`（git submodule）
 
@@ -51,7 +51,7 @@ python server/build-dist.py          # 生成 .dist/（仅公开文件）
 **不可见**的字节级水印：
 
 ```
-QSICK-Watermark: http://www.sickcc.online/QSICK/
+QSICK-Watermark: https://www.sickcc.online/QSICK/
 ```
 
 图片查看器不会显示它，但用 `strings assets/img/character.png` 或解析 PNG 块都能读到。
