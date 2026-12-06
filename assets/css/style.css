@@ -4759,10 +4759,16 @@ html.flow-blur-off .qe {
   backdrop-filter: none;
 }
 
-/* Linux support: four capability cards read better as a balanced 2×2 block. */
-#linux .feature-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-@media (max-width: 760px) {
-  #linux .feature-grid { grid-template-columns: 1fr; }
+/* A small annotation for architecture examples; not a separate platform section. */
+.section-note {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 2px 8px;
+  border: 1px solid var(--line, #dfe5ef);
+  border-radius: 999px;
+  color: var(--muted, #667085);
+  font-size: 11px;
+  font-weight: 500;
+  vertical-align: middle;
+  letter-spacing: 0;
 }
