@@ -96,7 +96,7 @@
 <header class="docs-head">
   <div class="docs-tagrow"><span class="docs-tag docs-tag-os">Linux 服务器</span><span class="docs-tag">SSH</span><span class="docs-tag">推荐</span></div>
   <h1>SSH-QSICKmanager</h1>
-  <p class="docs-meta">约 1,200 字 · 4 分钟阅读</p>
+  <p class="docs-meta">约 500 字 · 2 分钟阅读</p>
 </header>
 <article class="docs-body docs-body-editorial">
 
@@ -106,24 +106,7 @@
     <p>它仍然是 Windows 端的一个 EXE，但只负责 SSH 连接和界面。自检、拉取源码、安装依赖、下载 LinuxQQ、生成配置和启动 QSICK，全部作为 SSH 命令在 Linux 服务器上执行。QSICK 运行在服务器上的 <code>screen</code> 会话中，关闭启动器不会停止它。</p>
   </section>
 
-  <section class="doc-section">
-    <h2>与 QSICKmanager 的对照</h2>
-    <div class="table-wrap">
-      <table class="doc-table">
-        <thead><tr><th>项目</th><th>QSICKmanager</th><th>SSH-QSICKmanager</th></tr></thead>
-        <tbody>
-          <tr><td>运行位置</td><td>Windows 本机</td><td>远程 Linux 服务器</td></tr>
-          <tr><td>连接方式</td><td>本地进程</td><td>持久 SSH 连接 + 心跳</td></tr>
-          <tr><td>安装环境</td><td>本机 uv / Python / QSICK / QQNT</td><td>服务器 uv / Python / QSICK / LinuxQQ</td></tr>
-          <tr><td>QSICK 运行</td><td>启动器管理的本机进程</td><td><code>screen -dmS qsick-manager</code></td></tr>
-          <tr><td>关闭启动器</td><td>随启动器结束</td><td>QSICK 继续运行</td></tr>
-          <tr><td>WebUI</td><td><code>127.0.0.1:5754</code></td><td><code>http://服务器:qsick.json 的 webui.port</code></td></tr>
-          <tr><td>配置目录</td><td><code>%AppData%\QSICK-Manager</code></td><td><code>%AppData%\SSH-QSICKmanager</code></td></tr>
-          <tr><td>更新</td><td>本机 release</td><td>远端 <code>git ls-remote</code> / <code>uv sync</code></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+  
 
   <section class="doc-section">
     <h2>下载</h2>
@@ -134,38 +117,24 @@
     </div>
   </section>
 
-  <section class="doc-section">
-    <h2>首次连接</h2>
-    <ol>
-      <li>启动后先检查 <code>%AppData%\SSH-QSICKmanager</code> 中是否已有服务器配置，并实际建立 SSH 连接。</li>
-      <li>没有配置或连接失败时，填写认证方式：密码或私钥文件。</li>
-      <li>密码模式可选“记住密码”，默认不勾选；勾选后使用 Windows DPAPI 加密保存，否则只在本次进程内保留。</li>
-      <li>填写 <code>用户名</code> 与 <code>服务器地址</code>，点击“确认连接”。</li>
-      <li>连接成功后进入原有的 uv、Python、screen、QSICK、QQ 客户端、更新检查、依赖库自检流程。</li>
-    </ol>
-    <p>部署目录可以选“上级目录”，QSICK 会安装在其下的 <code>QSICK</code> 子目录；也可以选“已有 QSICK 目录”，直接接管服务器上已有的源码树。两者都使用 SSH 目录浏览器，不会弹出 Windows 本机目录选择框。</p>
-  </section>
+  
+
+  
+
+  
 
   <section class="doc-section">
-    <h2>Linux 上的运行方式</h2>
-    <p>自检最后一步会在服务器上检查 <code>qsick.json</code>：不存在时按 QSICK 默认 dataclass 生成，已存在时保留其他字段，只把 <code>webui.host</code> 改为 <code>0.0.0.0</code>。这样 Windows 端和浏览器可以直接访问服务器 WebUI。</p>
-    <p>启动 QSICK 时执行：</p>
-    <pre><code>screen -L -dmS qsick-manager \
-  sh -lc 'exec uv run --no-sync qsick'</code></pre>
-    <p>因此 SSH 断开、启动器退出或 Windows 重启，都不会影响服务器上的 QSICK。需要停止时使用界面上的“停止 QSICK”，它执行 <code>screen -S qsick-manager -X quit</code>。</p>
-    <div class="callout">
-      <svg aria-hidden="true"><use href="#i-info"/></svg>
-      <div>更新 QSICK 前会先停止远端 <code>qsick-manager</code>。Linux 的 pipe session 使用 <code>headlessClient/LinuxQQ</code> 作为客户端根目录，session 元数据在 <code>Pipe/dll/&lt;id&gt;/</code>，不需要把 LinuxQQ 客户端复制进 <code>Pipe</code>。</div>
-    </div>
-  </section>
+  <h2>导航栏板块简介</h2>
+  <ul>
+    <li><strong>概览：</strong>管理QSICK的运行，以及一些卡片功能</li>
+    <li><strong>WebUI：</strong>内嵌 QSICK 的 WebUI 以供访问，这通常是在你启动QSICK后要访问的地方</li>
+    <li><strong>下载：</strong>在webui中下载的文件会在这里显示出来供您访问与管理</li>
+    <li><strong>控制台：</strong>QSICK 的实时日志输出</li>
+    <li><strong>设置：</strong>主题（跟随系统 / 浅色 / 深色）、自动化开关、下载目标位置等manager设置项</li>
+  </ul>
+</section>
 
-  <section class="doc-section">
-    <h2>WebUI 与账户管理</h2>
-    <p>QSICK 启动后，在浏览器访问 <code>http://服务器地址:5754/</code>。账户管理里的“新增 session”会在服务器上创建 Linux QQ 无头实例，每个 session 有自己的 <code>Pipe/dll/&lt;tmp_id&gt;/</code>、端口和登录二维码。</p>
-    <p>WebUI 总览的 CPU / 内存图表在 Linux 上读取 <code>/proc/stat</code>、<code>/proc/meminfo</code> 与进程的 <code>RssAnon</code>，不依赖 Windows API。</p>
-  </section>
-
-  <section class="doc-section">
+<section class="doc-section">
     <h2>安全提醒</h2>
     <ul>
       <li>WebUI 监听 <code>0.0.0.0</code> 是为了远程访问，请用防火墙/安全组限制来源，不要直接裸露到公网。</li>
