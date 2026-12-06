@@ -41,7 +41,8 @@
     <details class="docs-group" open>
       <summary>快速开始</summary>
       <a class="" href="/QSICK/docs/manager" data-title="QSICKmanager 推荐方式：下载单文件启动器，向导里完成环境检查、拉取 QSICK 源码与 QQ 客户端，之后一键启动 / 更新。">QSICKmanager（推荐）</a>
-      <a class="active" href="/QSICK/docs/source" data-title="源码运行 需要 uv（由它管理 Python 3.12+）与 Git：克隆仓库、start.bat 首次初始化，适合改代码与追新。">源码运行</a>
+      <a class="active" href="/QSICK/docs/source" data-title="源码运行 需要 uv（由它管理 Python 3.12+）与 Git：克隆仓库、start.bat 首次初始化，适合改代码与追新。">源码运行-Windows</a>
+        <a class="" href="/QSICK/docs/source-linux" data-title="源码运行-Linux 在 Linux 上克隆仓库并运行 start.sh。">源码运行-Linux</a>
       <a class="" href="/QSICK/docs/build" data-title="构建运行 构建版 QSICK.exe 解压即用，不需要 Python / uv / Node；更新时整包替换。">构建运行</a>
     </details>
     <details class="docs-group" open>
@@ -91,55 +92,32 @@
   <div class="docs-content">
 <div class="docs-crumbs"><a href="/QSICK/docs">文档首页</a><span>/</span><span>源码运行</span></div>
 <header class="docs-head">
-  <h1>源码运行</h1>
+  <div class="docs-tagrow"><span class="docs-tag docs-tag-os">Windows</span><span class="docs-tag">源码运行</span></div>
+  <h1>源码运行-Windows</h1>
   <p class="docs-meta">约 932 字 · 3 分钟阅读</p>
 </header>
-<article class="docs-body">
+<article class="docs-body docs-body-editorial">
 
-<p>想改代码、追最新提交，或者不想用启动器，就走源码运行。需要 <strong>uv</strong> 与 <strong>Git</strong>；uv 会准备 Python 3.12+ 解释器。</p>
-
-<h2>克隆并启动</h2>
-<p>把仓库完整克隆到本地（<code>runtime\</code> 与实例数据不入库，由脚本自行准备），双击 <code>start.bat</code>：首次运行会用 uv 准备 Python 3.12+、安装依赖、检查 node / Python 环境，并拉取 <code>QQNT-9.9.33-52230</code> 运行时，完成后启动 WebUI。</p>
+<section class="doc-section">
+<h2>克隆</h2>
+<p>在合适的目录使用下方指令获取QSICK</p>
 <div class="code-block">
   <div class="cb-bar"><span class="cb-lang">bat</span><button class="copy-code" type="button">复制</button></div>
-  <pre><code>set QSICK_WEBUI_PORT=5098
-set QSICK_ONEBOT_PORT=3001</code></pre>
-</div>
-<p>启动前脚本会预检 5754 端口：若已被占用（例如 SnowLuma），按上面的方式改端口重试。</p>
-
-<h2>常用命令</h2>
-<div class="code-block">
-  <div class="cb-bar"><span class="cb-lang">bat</span><button class="copy-code" type="button">复制</button></div>
-  <pre><code>start.bat            :: 首次初始化 + WebUI（安全的默认值）
-start.bat --check    :: 只检查 uv / node / Python 依赖，然后退出
-start.bat real       :: 附着到已运行的 QQ.exe，走原生 payload</code></pre>
-</div>
-<p><code>--check</code> 会打印 uv 版本、检查 node（headless 宿主需要 Node.js 18+），并确认 <code>fastapi</code>、<code>uvicorn</code>、<code>jinja2</code> 可以导入；依赖缺失时它会顺手执行一次 <code>uv sync</code>，但不会启动内核。</p>
-
-<h2>预下载 QQ 客户端</h2>
-<p>网络条件允许时，先双击 <code>获取QQnt.bat</code> 预下载官方安装包并解包到 <code>runtime\</code>，首次启动就不用再等。脚本支持 <code>--force</code>（重新下载）、<code>--clean</code>（清空 <code>runtime\</code> 后解包）与 <code>--source X.exe</code>（使用本地安装包，完全不联网）。</p>
-
-<h2>开发者：手动跑内核</h2>
-<div class="code-block">
-  <div class="cb-bar"><span class="cb-lang">bash</span><button class="copy-code" type="button">复制</button></div>
-  <pre><code>uv sync --extra dev
-uv pip install -e . --no-deps
-uv run qsick --pipe</code></pre>
-</div>
-<p><code>--mock</code> 使用 <code>MockTransport</code>：事件与动作都在进程内合成，不启动 QQ、不登录账号。它只用于跑通链路与验证插件，<strong>不作为日常使用方式</strong>。</p>
-
-<h2>启动之后</h2>
-<p>WebUI 地址是 <code>http://127.0.0.1:5754/</code>。密码与 token 的设置方式见 <a href="/QSICK/docs/manager">QSICKmanager</a> 页的「启动之后」。</p>
-
-<div class="callout warn">
-  <svg aria-hidden="true"><use href="#i-warning"/></svg>
-  <div><strong>先读免责声明。</strong>QSICK 会向 <code>QQ.exe</code> 注入代码并接管其收发路径，这可能违反腾讯用户协议，并导致账号被限制、封禁或永久终止。仅限学习与研究，请使用<strong>一次性账号</strong>。</div>
+  <pre><code>git clone https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge.git</code></pre>
 </div>
 
+</section>
+<section class="doc-section">
+<h2>启动</h2>
+<p>
+  1.打开克隆指令得到的QSICK--QQ_NT-Bridge文件夹 <br>
+  2.找到start.bat/隐藏窗口启动.bat（字面意思）并双击运行
+</p>
+</section>
 </article>
 <nav class="docs-pager" aria-label="上一篇 / 下一篇">
   <a href="/QSICK/docs/manager"><span>上一篇</span>QSICKmanager</a>
-  <a class="next" href="/QSICK/docs/build"><span>下一篇</span>构建运行</a>
+  <a class="next" href="/QSICK/docs/source-linux"><span>下一篇</span>源码运行-Linux</a>
 </nav>
 <footer class="docs-foot"><span>© 2026 QSICK · ZY-Zone</span><span>·</span><a href="/QSICK/">返回官网</a><span>·</span><a href="/QSICK/about.html#disclaimer">免责声明</a></footer>
   </div>

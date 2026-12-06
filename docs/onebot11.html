@@ -41,7 +41,8 @@
     <details class="docs-group" open>
       <summary>快速开始</summary>
       <a class="" href="/QSICK/docs/manager" data-title="QSICKmanager 推荐方式：下载单文件启动器，向导里完成环境检查、拉取 QSICK 源码与 QQ 客户端，之后一键启动 / 更新。">QSICKmanager（推荐）</a>
-      <a class="" href="/QSICK/docs/source" data-title="源码运行 需要 uv（由它管理 Python 3.12+）与 Git：克隆仓库、start.bat 首次初始化，适合改代码与追新。">源码运行</a>
+      <a class="" href="/QSICK/docs/source" data-title="源码运行-Windows 需要 uv（由它管理 Python 3.12+）与 Git：克隆仓库、start.bat 首次初始化，适合改代码与追新。">源码运行-Windows</a>
+        <a class="" href="/QSICK/docs/source-linux" data-title="源码运行-Linux 在 Linux 上克隆仓库并运行 start.sh。">源码运行-Linux</a>
       <a class="" href="/QSICK/docs/build" data-title="构建运行 构建版 QSICK.exe 解压即用，不需要 Python / uv / Node；更新时整包替换。">构建运行</a>
     </details>
     <details class="docs-group" open>
@@ -91,12 +92,13 @@
   <div class="docs-content">
 <div class="docs-crumbs"><a href="/QSICK/docs">文档首页</a><span>/</span><span>OneBot v11</span></div>
 <header class="docs-head">
+  <div class="docs-tagrow"><span class="docs-tag docs-tag-os">OneBot v11</span><span class="docs-tag">默认协议</span></div>
   <h1>OneBot v11</h1>
   <p class="docs-meta">约 48,884 字 · 123 分钟阅读</p>
 </header>
-<article class="docs-body">
+<article class="docs-body docs-body-editorial">
 <h2>简介</h2>
-<p><strong>OneBot v11 是 QSICK 的默认聊天协议。</strong>内部事件本来就是 v11 形状：消息段、sender、post_type 都与标准一致，所以这条链路的转换是恒等的。现成的 OneBot v11 客户端与机器人框架通常不需要改协议代码。</p>
+<p><strong>OneBot v11 是 QSICK 的默认聊天协议。</strong>如napcat文档所言，onebot协议对现在的协议实现并无实质性约束</p>
 <h3>发送消息段</h3>
 <p><code>send_msg</code> / <code>send_group_msg</code> / <code>send_private_msg</code> 支持的消息段（真机验证于 2026-12-02）：</p>
 <div class="table-wrap"><table>

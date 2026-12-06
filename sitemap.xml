@@ -11,7 +11,8 @@
     <priority>0.8</priority>
   </url>
   <url><loc>https://www.sickcc.online/QSICK/docs/quickstart</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.sickcc.online/QSICK/docs/architecture</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.sickcc.online/QSICK/docs/source-linux</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+    <url><loc>https://www.sickcc.online/QSICK/docs/architecture</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sickcc.online/QSICK/docs/onebot11</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sickcc.online/QSICK/docs/milky</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sickcc.online/QSICK/docs/maxstore</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>

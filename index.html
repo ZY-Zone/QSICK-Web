@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>QSICK · 现代化的 QQNT API 导出工具</title>
-  <meta name="description" content="QSICK 通过原生 payload 注入接管 QQNT 收发路径，把客户端能力导出为 OneBot v11 / Milky 协议，内置插件系统、原始消息证据库与可视化 WebUI。">
-  <meta name="keywords" content="QSICK,QQNT,OneBot,OneBot v11,Milky,QQ机器人,协议端,NapCat">
+  <meta name="description" content="QSICK 通过原生 payload 注入或 Linux headless host 接管 QQNT 收发路径，把客户端能力导出为 OneBot v11 / Milky 协议，内置插件系统、原始消息证据库与可视化 WebUI。">
+  <meta name="keywords" content="QSICK,QQNT,OneBot,OneBot v11,Milky,QQ机器人,协议端,NapCat,Linux">
   <meta name="author" content="ZY-Zone">
   <meta name="theme-color" content="#f3f7ff">
   <meta name="color-scheme" content="light dark">
@@ -118,6 +118,7 @@
         </a>
         <div class="nav-links">
           <a class="nav-link" href="#features">特性</a>
+            <a class="nav-link" href="#linux">Linux</a>
           <a class="nav-link" href="#architecture">架构</a>
           <a class="nav-link" href="#about">关于</a>
           <a class="nav-link" href="#community">社区</a>
@@ -149,6 +150,7 @@
 
   <div class="mobile-nav" id="mobileNav">
     <a href="#features">特性 <svg width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+      <a href="#linux">Linux <svg width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
     <a href="#architecture">架构 <svg width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
     <a href="/QSICK/docs">文档 <svg width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
     <a href="#about">关于 <svg width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
@@ -222,6 +224,7 @@
               <span class="chip"><i></i>Named Pipe</span>
               <span class="chip"><i></i>WebSocket</span>
               <span class="chip yellow"><i></i>构建版 v1.0</span>
+                <span class="chip"><i></i>Linux Headless</span>
             </div>
           </div>
 
@@ -317,6 +320,49 @@
     </section>
 
     <!-- ================= FEATURES ================= -->
+    <!-- ================= LINUX ================= -->
+    <section class="section" id="linux">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="kicker">Linux support</span>
+            <h2 class="section-title">同一套协议，<span class="grad">Linux 也能跑</span></h2>
+            <p class="section-lead">Linux 侧不需要 DLL 注入：QSICK 启动自己的 headless QQ host，复用同一套 OneBot v11 / Milky action 层，并把群文件、消息与原生 packet observer 接出来。</p>
+            <div class="community-actions" style="margin-top:24px">
+              <a class="btn btn-primary" href="/QSICK/docs/source-linux">Linux 源码运行</a>
+              <a class="btn btn-glass" href="/QSICK/docs">阅读 Linux 文档</a>
+            </div>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card glass" data-reveal style="--reveal-delay:40ms">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-box"/></svg></div>
+            <h3 class="feature-title">Headless host</h3>
+            <p class="feature-desc">替换 Linux QQ 的 Electron 入口，启动 <code>headless_host.js</code>；不创建 QQ BrowserWindow，通过同一套 HTTP / WebSocket 对外提供状态与动作。</p>
+            <div class="feature-tags"><span>Electron</span><span>headless</span><span>WebUI</span></div>
+          </article>
+          <article class="feature-card glass" data-reveal style="--reveal-delay:100ms">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-cpu"/></svg></div>
+            <h3 class="feature-title">原生 inithook</h3>
+            <p class="feature-desc">按 Linux <code>wrapper.node</code> 的 NAPI converter / completion 偏移挂接 <code>send</code> 与 <code>recv</code>，群文件与真实 OIDB 二进制路径不需要 Windows DLL。</p>
+            <div class="feature-tags"><span>inithook.node</span><span>NAPI</span><span>OIDB</span></div>
+          </article>
+          <article class="feature-card glass" data-reveal style="--reveal-delay:160ms">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-activity"/></svg></div>
+            <h3 class="feature-title">Packet observer</h3>
+            <p class="feature-desc">recv-only 原生 observer 把 <code>OlPushService.MsgPush</code> 帧写入 <code>packet-events.jsonl</code>，由同一套 OLPush 解码器消费。</p>
+            <div class="feature-tags"><span>recv-only</span><span>packet-events</span><span>OLPush</span></div>
+          </article>
+          <article class="feature-card glass" data-reveal style="--reveal-delay:40ms">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-layers"/></svg></div>
+            <h3 class="feature-title">同一套 action 层</h3>
+            <p class="feature-desc">Linux host 与 Windows hook 共用 <code>headless_actions.cjs</code> 和协议层；登录、消息、群/好友与群文件能力保持同一套调用契约。</p>
+            <div class="feature-tags"><span>OneBot v11</span><span>Milky</span><span>shared actions</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= MANAGER (RECOMMENDED) ================= -->
     <section class="section" id="manager">
       <div class="wrap">

@@ -4758,3 +4758,11 @@ html.flow-blur-off .qe {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* Linux support: four capability cards read better as a balanced 2×2 block. */
+#linux .feature-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  #linux .feature-grid { grid-template-columns: 1fr; }
+}

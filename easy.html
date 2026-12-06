@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>QSICK · 节能模式 · 现代化的 QQNT API 导出工具</title>
-  <meta name="description" content="QSICK 通过原生 payload 注入接管 QQNT 收发路径，把客户端能力导出为 OneBot v11+ / Milky 协议，内置插件系统、原始消息证据库与可视化 WebUI。">
-  <meta name="keywords" content="QSICK,QQNT,OneBot,OneBot v11,Milky,QQ机器人,协议端">
+  <meta name="description" content="QSICK 通过原生 payload 注入或 Linux headless host 接管 QQNT 收发路径，把客户端能力导出为 OneBot v11+ / Milky 协议，内置插件系统、原始消息证据库与可视化 WebUI。">
+  <meta name="keywords" content="QSICK,QQNT,OneBot,OneBot v11,Milky,QQ机器人,协议端,Linux">
   <meta name="author" content="ZY-Zone">
   <meta name="theme-color" content="#fbfcff">
   <meta name="color-scheme" content="light">
@@ -32,6 +32,7 @@
       </a>
       <nav class="ez-nav" aria-label="主导航">
         <a href="#features">特性</a>
+          <a href="#linux">Linux</a>
         <a href="#architecture">架构</a>
         <a href="index.html#about">关于</a>
         <a href="#community">社区</a>
@@ -43,7 +44,8 @@
           <summary aria-label="打开菜单">菜单</summary>
           <div class="ez-menu-panel">
             <a href="#features">特性</a>
-            <a href="#architecture">架构</a>
+              <a href="#linux">Linux</a>
+              <a href="#architecture">架构</a>
             <a href="index.html#about">关于</a>
             <a href="#community">社区</a>
             <a href="/QSICK/docs">文档</a>
@@ -84,6 +86,7 @@
             <li>Named Pipe</li>
             <li>WebSocket</li>
             <li>QSICK.exe · v1.0</li>
+              <li>Linux Headless</li>
           </ul>
         </div>
 
@@ -155,11 +158,40 @@
       </div>
     </section>
 
+    <!-- ================= LINUX ================= -->
+    <section class="ez-section" id="linux">
+      <div class="ez-wrap">
+        <header class="ez-section-head">
+          <p class="ez-kicker">02 — Linux</p>
+          <h2>Linux，也能跑同一套协议</h2>
+          <p class="ez-section-lead">不需要 DLL 注入：Linux 侧启动自己的 headless QQ host，复用同一套 OneBot v11 / Milky action 层。</p>
+        </header>
+        <div class="ez-grid ez-grid-3">
+          <article class="ez-item">
+            <h3>Headless host</h3>
+            <p>替换 Linux QQ 的 Electron 入口，启动 <code>headless_host.js</code>；不创建 BrowserWindow，HTTP / WebSocket 与 Windows hook 保持同一套契约。</p>
+            <p class="ez-tags">Electron · headless · WebUI</p>
+          </article>
+          <article class="ez-item">
+            <h3>原生 inithook</h3>
+            <p>按 Linux <code>wrapper.node</code> 的 NAPI converter / completion 偏移挂接 send 与 recv，群文件和真实 OIDB 二进制路径不需要 Windows DLL。</p>
+            <p class="ez-tags">inithook.node · NAPI · OIDB</p>
+          </article>
+          <article class="ez-item">
+            <h3>Packet observer</h3>
+            <p>recv-only observer 将 <code>OlPushService.MsgPush</code> 帧写入 <code>packet-events.jsonl</code>，由同一套 OLPush 解码器消费。</p>
+            <p class="ez-tags">recv-only · packet-events · OLPush</p>
+          </article>
+        </div>
+        <p class="ez-more"><a href="/QSICK/docs/source-linux">Linux 源码运行 →</a></p>
+      </div>
+    </section>
+
     <!-- ================= ARCHITECTURE ================= -->
     <section class="ez-section ez-section-alt" id="architecture">
       <div class="ez-wrap">
         <header class="ez-section-head">
-          <p class="ez-kicker">02 — Architecture</p>
+          <p class="ez-kicker">03 — Architecture</p>
           <h2>一条消息的旅程</h2>
           <p class="ez-section-lead">从 QQ.exe 进程内的 payload，到 Python 内核，再到你选择的协议端。三条流水线，两个分流点，职责边界清晰。</p>
         </header>
