@@ -46,9 +46,13 @@
       <a class="" href="/QSICK/docs/build" data-title="构建运行 构建版 QSICK.exe 解压即用，不需要 Python / uv / Node；更新时整包替换。">构建运行</a>
     </details>
     <details class="docs-group" open>
+      <summary>面板</summary>
+      <a class="" href="/QSICK/docs/webui" data-title="WebUI FastAPI + Jinja2 面板：仪表盘、实时日志、动作测试器与登录鉴权。">WebUI</a>
+    </details>
+    <details class="docs-group" open>
       <summary>内核</summary>
-      <a class="active" href="/QSICK/docs/architecture" data-title="架构 从 QQ.exe 到协议端的完整链路：多实例数据流、消息与动作流水线、失败时的姿态。">架构</a>
-      <a class="" href="/QSICK/docs/instances" data-title="实例 只介绍当前推荐的 pipe session：创建、模板硬链接与启动链路；headless 已弃用。">实例</a>
+      <a class="active" href="/QSICK/docs/architecture" data-title="架构 从 Windows 注入 / Linux headless host 到协议端的完整链路：多实例数据流、消息与动作流水线、失败时的姿态。">架构</a>
+      <a class="" href="/QSICK/docs/instances" data-title="实例 Windows / Linux pipe session：共享客户端、独立 session 目录、端口与启动链路；老式 headless 已弃用。">实例</a>
     </details>
     <details class="docs-group" open>
       <summary>协议</summary>
@@ -60,10 +64,6 @@
       <summary>扩展</summary>
       <a class="" href="/QSICK/docs/plugins" data-title="插件 API 插件清单、权限、生命周期钩子、配置界面与远程插件市场的完整契约。">插件 API</a>
       <a class="" href="/QSICK/docs/payload" data-title="Payload ABI 原生 payload 的帧协议、op 契约、钩子偏移表、注入与管道认证。">Payload ABI</a>
-    </details>
-    <details class="docs-group" open>
-      <summary>面板</summary>
-      <a class="" href="/QSICK/docs/webui" data-title="WebUI FastAPI + Jinja2 面板：仪表盘、实时日志、动作测试器与登录鉴权。">WebUI</a>
     </details>
     <details class="docs-group" open>
       <summary>其余</summary>
@@ -97,7 +97,17 @@
   <p class="docs-meta">约 3,271 字 · 9 分钟阅读</p>
 </header>
 <article class="docs-body">
-<p>QSICK 沿一条不可移动的分界线切开：<strong>必须跑在 <code>QQ.exe</code> 里的代码是原生实现（C++ DLL），其余全部是 Python</strong>。内联钩子、跳板与逐版本偏移留在 payload；消息语义、动作映射、插件与 WebUI 用可热重载的 Python——改字段不需要重新编译 DLL。</p>
+<p>QSICK 沿一条分界线切开：<strong>必须留在 QQ 宿主进程里的代码是原生实现，其余全部是 Python</strong>。Windows 侧是注入 <code>QQ.exe</code> 的 C++ payload；Linux 侧不注入 DLL，而是把 Electron 入口替换为 <code>headless_host.js</code>，再以 <code>inithook.node</code> 与 <code>packet_observer.node</code> 补齐原生收发与包观察。消息语义、动作映射、插件与 WebUI 仍是可热重载的 Python / JS——改字段不需要重新编译原生模块。</p>
+
+<h3>两种宿主实现</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">平台</th><th scope="col">宿主路径</th><th scope="col">原生能力</th></tr></thead>
+  <tbody>
+    <tr><td>Windows</td><td><code>QQ.exe</code> + 注入的 <code>qsick_payload.dll</code> / <code>qsick_pipe.dll</code></td><td>send/recv trampoline、命名管道、recv-only packet hook</td></tr>
+    <tr><td>Linux</td><td><code>LinuxQQ/qq</code> + <code>headless_host.js</code>，无 DLL 注入</td><td><code>inithook.node</code> 补 NAPI converter/completion，<code>packet_observer.node</code> 写 <code>packet-events.jsonl</code></td></tr>
+  </tbody>
+</table></div>
+<p>宿主不同，协议边界相同：Windows 的注入侧和 Linux 的 headless host 都暴露同一套 HTTP action、<code>/qsick</code> 状态 WebSocket 与 per-session <code>events.jsonl</code>；上层 OneBot / Milky 与 <code>headless_actions.cjs</code> 不需要按平台复制。</p>
 
           <div class="code-block">
             <div class="cb-bar"><span class="cb-lang">flow</span><button class="copy-code" type="button">复制</button></div>
@@ -113,7 +123,7 @@ qsick 内核（Python · FastAPI）
 
           <h3>多实例：一条消息的归属</h3>
           <p>消息处理已经从"一个全局运行时"下放到<strong>每个实例</strong>。一个实例在 QQ 侧就是一个登录的号，拥有自己的消息数据库、消息处理器与一组网络配置。</p>
-          <p>实例的形态有两代：现在是 <code>Pipe</code>——一份客户端被重复启动，每次启动是一个<strong>会话</strong>（<code>Pipe/dll/&lt;tmp_id&gt;/</code>，各自一个进程与端口）；早期是 <code>C0</code>、<code>C1</code>…… 每个账号一个目录（headless，或每个账号各铺一份客户端）。无论哪一代，归属规则相同。</p>
+          <p>实例的形态有两代：现在是 <code>Pipe</code>——一份客户端被重复启动，每次启动是一个<strong>会话</strong>（<code>Pipe/dll/&lt;tmp_id&gt;/</code>，各自一个进程与端口）；早期是 <code>C0</code>、<code>C1</code>…… 每个账号一个目录（老式 headless，或每个账号各铺一份客户端），已弃用。Windows 的 Pipe 会话复制一份 DLL；Linux 的 Pipe 会话复用 <code>LinuxQQ</code>，只创建独立的数据、端口与 token。无论哪一代，归属规则相同。</p>
           <ul>
             <li>QQ 宿主的事件先进入<strong>该实例</strong>的消息处理器，而不是某个全局单例。</li>
             <li>先由 maxStore 把原始 payload 完整落盘，再按该实例每条网络配置的协议编码分发；<strong>顺序不能反</strong>——先裁剪再存，历史数据就只剩当时那个协议要的字段。</li>
@@ -174,7 +184,7 @@ qsick 内核（Python · FastAPI）
           <p><code>pending</code> 不等于“不可用”：部分动作由 <code>actions/base.py</code> 组合多个 op 实现。真正的运行时结论要看仓库里的实测表，而不是这个字段。</p>
 
           <h3>动作分发与失败姿态</h3>
-          <p>一次调用的路径是：OneBot 请求 → <code>runtime.invoke</code> → <code>ActionRegistry.dispatch</code> → <code>ActionContext.call(op)</code> → <code>transport.send(op, params)</code> → payload 在 QQ 侧执行 → JSON 结果。<code>ActionContext</code> 是处理器唯一能碰到的面：transport、config、store、rkey、媒体解析器与登录状态。处理器从不直接接触管道或 payload，因此可以对着 <code>MockTransport</code> 测试。</p>
+          <p>一次调用的路径是：OneBot 请求 → <code>runtime.invoke</code> → <code>ActionRegistry.dispatch</code> → <code>ActionContext.call(op)</code> → <code>transport.send(op, params)</code> → Windows payload / Linux headless host 在 QQ 侧执行 → JSON 结果。<code>ActionContext</code> 是处理器唯一能碰到的面：transport、config、store、rkey、媒体解析器与登录状态。处理器从不直接接触管道或 payload，因此可以对着 <code>MockTransport</code> 测试。</p>
           <div class="table-wrap">
             <table>
               <thead><tr><th scope="col">情况</th><th scope="col">返回</th></tr></thead>

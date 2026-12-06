@@ -46,9 +46,13 @@
       <a class="" href="/QSICK/docs/build" data-title="构建运行 构建版 QSICK.exe 解压即用，不需要 Python / uv / Node；更新时整包替换。">构建运行</a>
     </details>
     <details class="docs-group" open>
+      <summary>面板</summary>
+      <a class="" href="/QSICK/docs/webui" data-title="WebUI FastAPI + Jinja2 面板：仪表盘、实时日志、动作测试器与登录鉴权。">WebUI</a>
+    </details>
+    <details class="docs-group" open>
       <summary>内核</summary>
-      <a class="" href="/QSICK/docs/architecture" data-title="架构 从 QQ.exe 到协议端的完整链路：多实例数据流、消息与动作流水线、失败时的姿态。">架构</a>
-      <a class="active" href="/QSICK/docs/instances" data-title="实例 只介绍当前推荐的 pipe session：创建、模板硬链接与启动链路；headless 已弃用。">实例</a>
+      <a class="" href="/QSICK/docs/architecture" data-title="架构 从 Windows 注入 / Linux headless host 到协议端的完整链路：多实例数据流、消息与动作流水线、失败时的姿态。">架构</a>
+      <a class="active" href="/QSICK/docs/instances" data-title="实例 Windows / Linux pipe session：共享客户端、独立 session 目录、端口与启动链路；老式 headless 已弃用。">实例</a>
     </details>
     <details class="docs-group" open>
       <summary>协议</summary>
@@ -60,10 +64,6 @@
       <summary>扩展</summary>
       <a class="" href="/QSICK/docs/plugins" data-title="插件 API 插件清单、权限、生命周期钩子、配置界面与远程插件市场的完整契约。">插件 API</a>
       <a class="" href="/QSICK/docs/payload" data-title="Payload ABI 原生 payload 的帧协议、op 契约、钩子偏移表、注入与管道认证。">Payload ABI</a>
-    </details>
-    <details class="docs-group" open>
-      <summary>面板</summary>
-      <a class="" href="/QSICK/docs/webui" data-title="WebUI FastAPI + Jinja2 面板：仪表盘、实时日志、动作测试器与登录鉴权。">WebUI</a>
     </details>
     <details class="docs-group" open>
       <summary>其余</summary>
@@ -98,11 +98,21 @@
 </header>
 <article class="docs-body">
 <p>QSICK 的每个账号是一个 <strong>pipe session</strong>。会话数据放在实例目录（目录名沿用历史的 <code>headlessClient/</code>，与是否使用 headless 无关）；每个 session 有稳定的临时 ID 与可改的显示名，改名不会让配置或数据库失联。</p>
+
+<h3>Windows 与 Linux 的 session</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">平台</th><th scope="col">共享客户端</th><th scope="col">每个 session</th></tr></thead>
+  <tbody>
+    <tr><td>Windows</td><td><code>Pipe/QQ.exe</code></td><td><code>Pipe/dll/&lt;tmp_id&gt;/</code>、独立进程、一份 DLL、一个端口</td></tr>
+    <tr><td>Linux</td><td><code>headlessClient/LinuxQQ</code>（<code>qq</code> 与 <code>wrapper.node</code>）</td><td><code>Pipe/dll/&lt;tmp_id&gt;/</code>、独立进程、端口与 token；不复制客户端和 DLL，<code>has_dll</code> 为 false</td></tr>
+  </tbody>
+</table></div>
+<p>Linux 的每个 session 还拥有自己的 <code>HOME</code>、<code>XDG_CONFIG_HOME</code>、<code>electron</code> 用户数据目录、<code>events.jsonl</code> 与 <code>packet-events.jsonl</code>；无图形环境时会启动一份 Xvfb。</p>
           <p><del>headless 实例</del> 已弃用，不推荐使用；本文只介绍当前推荐的 pipe session。headless 相关代码仅为兼容旧实例保留，后续可能移除。</p>
 
           <h3>创建 pipe 会话</h3>
           <p><strong>pipe 会话通常在 QSICK 启动时就已经创建好了</strong>：首次初始化会准备好客户端副本与默认会话，日常使用不需要再走“新建实例”的旧流程。</p>
-          <p>要再开一个账号，打开 WebUI 的<strong>账户管理 → pipe session</strong>，点<strong>「新增 session」</strong>即可创建新的 pipe 会话。它<strong>不复制客户端</strong>：每个 session 只是 <code>Pipe/QQ.exe</code> 的一次新启动——独立进程、一份自己的 DLL 副本、一个自己的端口（7540–9198），共用同一份客户端。对应接口：</p>
+          <p>要再开一个账号，打开 WebUI 的<strong>账户管理 → pipe session</strong>，点<strong>「新增 session」</strong>即可创建新的 pipe 会话。它<strong>不复制客户端</strong>：Windows 每个 session 只是 <code>Pipe/QQ.exe</code> 的一次新启动——独立进程、一份自己的 DLL 副本、一个自己的端口（7540–9198），共用同一份客户端；Linux 则启动同一个 <code>LinuxQQ/qq</code>，只分配新的 session 目录、端口与 token。对应接口：</p>
           <div class="code-block">
             <div class="cb-bar"><span class="cb-lang">http</span><button class="copy-code" type="button">复制</button></div>
             <pre><code>POST /api/sessions
@@ -122,8 +132,8 @@ Content-Type: application/json</code></pre>
           <h3>生命周期</h3>
           <ul>
             <li><strong>启动。</strong><code>start()</code> 拉起 <code>QQ.exe</code> 并注入 payload；状态文件记录 <code>pid</code> / <code>phase</code> / <code>qr</code> / <code>uin</code> 与 <code>transport: "pipe"</code>，账户表与消息页都按这套字段工作。</li>
-            <li><strong>停止。</strong><code>stop()</code> 不需要分支：它按 <code>status.json</code> 里的 pid 清理<strong>整棵进程树</strong>。pipe 实例不是单进程——<code>QQ.exe</code> 会派生 gpu/utility/crashpad 子进程，只杀主 PID 会留下孤儿并保持登录态。</li>
-            <li><strong>存活。</strong><code>QQ.exe</code> 是 QSICK 的子进程，父进程退出后会话也随之结束。</li>
+            <li><strong>停止。</strong><code>stop()</code> 按 <code>status.json</code> 里的 pid 清理<strong>整棵进程树</strong>。Windows 的 <code>QQ.exe</code> 会派生 gpu/utility/crashpad 子进程，由 <code>taskkill /T</code> 处理；Linux 的 host 由 <code>start_new_session</code> 启动，停止时对进程组发送 SIGTERM，避免只杀主进程留下孤儿。</li>
+            <li><strong>存活。</strong>宿主进程是 QSICK 的子进程，父进程退出后会话也随之结束；Windows 另由 Job Object 兜底，Linux 由进程组和 host 的父进程检查兜底。</li>
           </ul>
 </article>
 <nav class="docs-pager" aria-label="上一篇 / 下一篇">
