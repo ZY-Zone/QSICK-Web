@@ -20,6 +20,7 @@
   <url><loc>https://www.sickcc.online/QSICK/docs/plugins</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sickcc.online/QSICK/docs/payload</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.sickcc.online/QSICK/docs/webui</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.sickcc.online/QSICK/docs/security</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.sickcc.online/QSICK/docs/environment</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://www.sickcc.online/QSICK/docs/security</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.sickcc.online/QSICK/docs/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

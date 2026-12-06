@@ -606,3 +606,27 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; strok
   .docs-body-editorial > .doc-section::before { top: 13px; right: 13px; }
   .docs-tag { font-size: 10px; }
 }
+
+/* A single yellow setup warning shown under the two source-run titles. */
+.docs-env-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+.docs-env-warning svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 3px;
+  color: #b7791f;
+}
+.docs-env-warning div { min-width: 0; }
+.docs-env-warning a { font-weight: 600; }
