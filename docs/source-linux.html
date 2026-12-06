@@ -41,6 +41,7 @@
     <details class="docs-group" open>
       <summary>快速开始</summary>
       <a href="/QSICK/docs/manager" data-title="QSICKmanager">QSICKmanager（推荐）</a>
+        <a class="" href="/QSICK/docs/ssh-manager" data-title="SSH-QSICKmanager Linux 服务器推荐方式：Windows 端 SSH 连接，远程完成环境、QSICK 与 QQNT 安装，screen 持久运行。">SSH-QSICKmanager（Linux 推荐）</a>
       <a href="/QSICK/docs/source" data-title="源码运行">源码运行-Windows</a>
       <a class="active" href="/QSICK/docs/source-linux" data-title="源码运行-Linux">源码运行-Linux</a>
       <a href="/QSICK/docs/build" data-title="构建运行">构建运行</a>
@@ -103,7 +104,14 @@
 </div>
 <article class="docs-body docs-body-editorial">
 <section class="doc-section">
-  <h2>克隆</h2>
+  <section class="doc-section">
+  <div class="callout">
+    <svg aria-hidden="true"><use href="#i-info"/></svg>
+    <div><strong>服务器部署推荐使用 SSH-QSICKmanager。</strong>不需要在服务器上手工克隆和准备 Python / uv / Node；在 Windows 端通过 SSH 连接，自检与安装全部在远程完成，QSICK 用 screen 持久运行。<a href="/QSICK/docs/ssh-manager">查看 Linux 部署文档 →</a></div>
+  </div>
+</section>
+
+<h2>克隆</h2>
   <p>在合适的目录使用下方指令获取QSICK</p>
   <div class="code-block">
     <div class="cb-bar"><span class="cb-lang">bash</span><button class="copy-code" type="button">复制</button></div>

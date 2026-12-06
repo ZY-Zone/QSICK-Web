@@ -322,17 +322,25 @@
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div>
-            <span class="kicker">推荐安装方式 — QSICKmanager</span>
+            <span class="kicker">推荐安装方式 — QSICKmanager / SSH-QSICKmanager</span>
             <h2 class="section-title">一步装好，<span class="grad">再谈配置</span></h2>
-            <p class="section-lead">QSICKmanager 是 Windows 端的单文件 EXE：向导里检查环境、拉取 QSICK 源码、下载 QQ 客户端，装完直接进主窗口；Linux 使用 start.sh 源码运行。之后启动、停止、更新都在这里，不需要提前准备 Python、uv 或 Node。</p>
+            <p class="section-lead">QSICKmanager 是 Windows 本机的单文件 EXE：向导里检查环境、拉取 QSICK 源码、下载 QQ 客户端，装完直接进主窗口。Linux 服务器推荐 SSH-QSICKmanager：在 Windows 端通过 SSH 连接服务器，uv、Python、QSICK、LinuxQQ 全部在远程安装，QSICK 运行在 screen 中持久化，关闭启动器也不会停止。之后启动、停止、更新都在这里，不需要提前准备 Python、uv 或 Node。</p>
             <div class="community-actions" style="margin-top:24px">
               <a class="btn btn-primary" href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/releases/latest" target="_blank" rel="noopener">
                 <svg aria-hidden="true"><use href="#i-download"/></svg>
                 下载 QSICKmanager
               </a>
+              <a class="btn btn-primary" href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/releases/download/M1/SSH-QSICKmanager-Linux.exe" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-download"/></svg>
+                下载 SSH-QSICKmanager
+              </a>
               <a class="btn btn-glass" href="/QSICK/docs/manager">
                 <svg aria-hidden="true"><use href="#i-book"/></svg>
                 安装文档
+              </a>
+              <a class="btn btn-glass" href="/QSICK/docs/ssh-manager">
+                <svg aria-hidden="true"><use href="#i-book"/></svg>
+                Linux 部署文档
               </a>
             </div>
           </div>
@@ -340,7 +348,7 @@
         <div class="feature-grid">
           <article class="feature-card glass" data-reveal style="--reveal-delay:40ms">
             <div class="feature-icon"><svg aria-hidden="true"><use href="#i-box"/></svg></div>
-            <h3 class="feature-title">单文件，免环境</h3>
+            <h3 class="feature-title">Windows 本机：单文件，免环境</h3>
             <p class="feature-desc">约 13 MB 的 <code>QSICK-Manager.exe</code>，双击即用；uv、Python、Git 与 QQ 客户端都由它自己准备。</p>
             <div class="feature-tags"><span>单 EXE</span><span>免 Python / uv</span><span>托盘常驻</span></div>
           </article>
@@ -359,8 +367,8 @@
           <article class="feature-card glass" data-reveal style="--reveal-delay:40ms">
             <div class="feature-icon"><svg aria-hidden="true"><use href="#i-activity"/></svg></div>
             <h3 class="feature-title">装上之后也管得住</h3>
-            <p class="feature-desc">概览里看版本、运行状态、更新与磁盘占用；WebUI 内嵌一页打开；启动器拉起的 QSICK 会随启动器一起退出，不留孤儿进程。</p>
-            <div class="feature-tags"><span>启动 / 停止</span><span>更新检查</span><span>内嵌 WebUI</span></div>
+            <p class="feature-desc">概览里看版本、运行状态、更新与磁盘占用；WebUI 内嵌一页打开。QSICKmanager 拉起的本机 QSICK 会随启动器退出；SSH-QSICKmanager 的远程 QSICK 在 screen 中继续运行，关闭启动器不会停止服务器。</p>
+            <div class="feature-tags"><span>启动 / 停止</span><span>更新检查</span><span>内嵌 WebUI</span><span>screen 持久化</span></div>
           </article>
         </div>
       </div>
