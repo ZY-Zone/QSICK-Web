@@ -380,7 +380,7 @@
     { title: "架构 · 消息流水线", desc: "事件先进库再分发，动作必须经过 runtime.invoke", href: "/QSICK/docs/architecture", tag: "文档" },
     { title: "架构 · 动作模块", desc: "一个动作一个模块，注册表与分发", href: "/QSICK/docs/architecture", tag: "文档" },
     { title: "协议", desc: "OneBot v11 / Milky / maxStore 三份实现与覆盖情况", href: "/QSICK/docs/onebot11", tag: "文档" },
-    { title: "OneBot v11", desc: "默认聊天协议，HTTP / WebSocket / SSE 与 243 个兼容动作、28 类事件", href: "/QSICK/docs/onebot11", tag: "协议" },
+    { title: "OneBot v11", desc: "默认聊天协议，HTTP / WebSocket / SSE 与 244 个兼容动作、28 类事件", href: "/QSICK/docs/onebot11", tag: "协议" },
     { title: "Milky", desc: "POST /api/{api} 与 GET /event；65 个 API / 21 类事件，64/65 已接通", href: "/QSICK/docs/milky", tag: "协议" },
     { title: "maxStore", desc: "原始消息证据库：先落库再分发，保留全部原始 payload", href: "/QSICK/docs/maxstore", tag: "协议" },
     { title: "插件 API", desc: "basic.json 清单、权限、生命周期钩子与配置界面", href: "/QSICK/docs/plugins", tag: "文档" },
@@ -390,7 +390,7 @@
     { title: "实例", desc: "headless / pipe 两类实例、模板硬链接与启动链路", href: "/QSICK/docs/instances", tag: "文档" },
     { title: "WebUI · 仪表盘", desc: "CPU / 内存 / 网络配置 / 消息数，手写 SVG 图表", href: "/QSICK/docs/webui", tag: "文档" },
     { title: "WebUI · 实时日志", desc: "SSE 日志流、级别过滤、暂停与下载", href: "/QSICK/docs/webui", tag: "文档" },
-    { title: "WebUI · 动作测试器", desc: "242 个动作的分类过滤与 JSON 测试", href: "/QSICK/docs/webui", tag: "文档" },
+    { title: "WebUI · 动作测试器", desc: "251 个动作的分类过滤与 JSON 测试", href: "/QSICK/docs/webui", tag: "文档" },
     { title: "安全", desc: "注入风险、账号与部署安全、责任声明", href: "/QSICK/docs/security", tag: "安全" },
     { title: "联系我们", desc: "QQ 交流群、GitHub Issues 与提问准备", href: "/QSICK/docs/contact", tag: "联系" },
     // 关于
