@@ -57,8 +57,8 @@
     </details>
     <details class="docs-group" open>
       <summary>协议</summary>
-      <a class="" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 251 个动作的全覆盖说明。">OneBot v11</a>
-      <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、64/65 API 覆盖与已知限制。">Milky</a>
+      <a class="" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 253 个动作的全覆盖说明。">OneBot v11</a>
+      <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、65/65 API 覆盖与已知限制。">Milky</a>
       <a class="active" href="/QSICK/docs/maxstore" data-title="maxStore 不是聊天协议：先落原始 payload 的证据库，以及它与协议分发的关系。">maxStore</a>
     </details>
     <details class="docs-group" open>
@@ -120,6 +120,8 @@
 
 <h2>工作方式</h2>
 <p>事件进入内核后先写入 maxStore，之后才按每条连接自己的协议编码并推送。因此历史记录里保留的是<strong>当时收到的完整字段</strong>，而不是某个协议裁剪后的形状；即使某个协议的编码失败，原始记录也已经落库。</p>
+<h3>协议解析索引</h3>
+<p>原始证据之外，QSICK 在同一实例库里维护两张紧凑索引：<code>message_refs</code> 记录 <code>message_id → chat/seq/time</code>，<code>forward_contexts</code> 记录转发卡片的 <code>forward_id → chat/root message</code>。转发索引使用 <code>context_kind = 'forward'</code> 作为特殊标记，启动时从已有 messages 回填；因此重启后即使消息实体不在进程缓存里，协议动作仍能恢复会话和 <code>rootMsgId</code>。</p>
 
 <h2>与协议的关系</h2>
 <p>OneBot v11 与 Milky 都是“事件 + 动作”的聊天协议；maxStore 是<strong>存储汇</strong>，不参与连接与编码。它不影响客户端收到什么形状的数据，只负责让这些数据可以回溯。</p>

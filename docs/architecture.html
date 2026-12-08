@@ -57,8 +57,8 @@
     </details>
     <details class="docs-group" open>
       <summary>协议</summary>
-      <a class="" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 251 个动作的全覆盖说明。">OneBot v11</a>
-      <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、64/65 API 覆盖与已知限制。">Milky</a>
+      <a class="" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 253 个动作的全覆盖说明。">OneBot v11</a>
+      <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、65/65 API 覆盖与已知限制。">Milky</a>
       <a class="" href="/QSICK/docs/maxstore" data-title="maxStore 不是聊天协议：先落原始 payload 的证据库，以及它与协议分发的关系。">maxStore</a>
     </details>
     <details class="docs-group" open>
@@ -169,7 +169,7 @@ qsick 内核（Python · FastAPI）
   "params": [{"name": "group_id", "kind": "int", "required": true}]
 }</code></pre>
           </div>
-          <p>当前 <span class="badge-pill">251</span> 条目录项全部已是 <code>implemented</code>；QQ 能否真的执行由运行时判定（不支持的 op 回 <code>1502</code>）。测试用的 <code>verify_catalog()</code> 会检查每条 JSON 都有模块、有类，并且真的覆写了 <code>run()</code>。</p>
+          <p>当前 <span class="badge-pill">253</span> 条目录项全部已是 <code>implemented</code>；QQ 能否真的执行由运行时判定（不支持的 op 回 <code>1502</code>）。测试用的 <code>verify_catalog()</code> 会检查每条 JSON 都有模块、有类，并且真的覆写了 <code>run()</code>。</p>
           <p>每条记录还有一个 <code>wire</code> 字段，说明“谁来执行”：</p>
           <div class="table-wrap">
             <table>

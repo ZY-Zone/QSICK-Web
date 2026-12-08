@@ -57,8 +57,8 @@
     </details>
     <details class="docs-group" open>
       <summary>协议</summary>
-      <a class="" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 251 个动作的全覆盖说明。">OneBot v11</a>
-      <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、64/65 API 覆盖与已知限制。">Milky</a>
+      <a class="" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 253 个动作的全覆盖说明。">OneBot v11</a>
+      <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、65/65 API 覆盖与已知限制。">Milky</a>
       <a class="" href="/QSICK/docs/maxstore" data-title="maxStore 不是聊天协议：先落原始 payload 的证据库，以及它与协议分发的关系。">maxStore</a>
     </details>
     <details class="docs-group" open>
@@ -156,7 +156,7 @@
               </tbody>
             </table>
           </div>
-          <p>未知的 op 必须回复 <code>status != 0</code> 并附带一条可读消息，core 会把它映射为 <code>retcode 1502</code> 并继续运行。动作注册表现在是 <strong>251 条</strong>：<strong>92 条由内核直接支撑、永远不会到达载荷</strong>，121 条是已注册但仍在等 QQ 侧线路实现的 payload op，30 条走 <code>service_call</code> 组合、不绑定单一 op，另有 8 条已绑定 op。完整清单见 <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/blob/main/docs/payload-ops.md" target="_blank" rel="noopener">docs/payload-ops.md</a>——那张表按 <strong>op</strong> 计是 168 行，与按<strong>动作</strong>计的 251 条不是同一口径，不要互相加减。</p>
+          <p>未知的 op 必须回复 <code>status != 0</code> 并附带一条可读消息，core 会把它映射为 <code>retcode 1502</code> 并继续运行。动作注册表现在是 <strong>253 条</strong>：<strong>92 条由内核直接支撑、永远不会到达载荷</strong>，121 条是已注册但仍在等 QQ 侧线路实现的 payload op，30 条走 <code>service_call</code> 组合、不绑定单一 op，另有 8 条已绑定 op。完整清单见 <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge/blob/main/docs/payload-ops.md" target="_blank" rel="noopener">docs/payload-ops.md</a>——那张表按 <strong>op</strong> 计是 168 行，与按<strong>动作</strong>计的 253 条不是同一口径，不要互相加减。</p>
 
           <h3>事件（EVENT + cmd）</h3>
           <div class="table-wrap">

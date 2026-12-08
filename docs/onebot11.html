@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff">
   <title>OneBot v11 · QSICK 文档</title>
-  <meta name="description" content="默认聊天协议：HTTP / WebSocket / SSE、事件与 251 个动作的全覆盖说明。">
+  <meta name="description" content="默认聊天协议：HTTP / WebSocket / SSE、事件与 253 个动作的全覆盖说明。">
   <link rel="canonical" href="https://www.sickcc.online/QSICK/docs/onebot11">
   <link rel="icon" type="image/png" href="/QSICK/assets/img/favicon-32.png">
   <script>
@@ -57,8 +57,8 @@
     </details>
     <details class="docs-group" open>
       <summary>协议</summary>
-      <a class="active" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 251 个动作的全覆盖说明。">OneBot v11</a>
-      <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、64/65 API 覆盖与已知限制。">Milky</a>
+      <a class="active" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 253 个动作的全覆盖说明。">OneBot v11</a>
+      <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、65/65 API 覆盖与已知限制。">Milky</a>
       <a class="" href="/QSICK/docs/maxstore" data-title="maxStore 不是聊天协议：先落原始 payload 的证据库，以及它与协议分发的关系。">maxStore</a>
     </details>
     <details class="docs-group" open>
@@ -119,8 +119,8 @@
   </tbody>
 </table></div>
 
-<p>除标准 API 外，QSICK 的动作注册表还包含大量扩展动作（群文件、群相册、QQ 空间、互动状态、原始包等）。下表按分类列出<strong>全部 251 个注册动作</strong>（另有 7 个兼容别名），并给出每个动作的 <code>params</code> 字段。
- 其中部分动作是 QQ 宿主能力的适配，另一部分是扩展能力；标注 <span class="badge-pill">planned</span> 的动作调用会返回未实现；最后一列为实测状态（口径日期 2026-12-05：231 支持 / 1 部分 / 11 不支持，未收录的注册表扩展标为「扩展」）。</p>
+<p>除标准 API 外，QSICK 的动作注册表还包含大量扩展动作（群文件、群相册、QQ 空间、互动状态、原始包等）。下表按分类列出<strong>全部 253 个注册动作</strong>（另有 7 个兼容别名），并给出每个动作的 <code>params</code> 字段。
+ 其中部分动作是 QQ 宿主能力的适配，另一部分是扩展能力；标注 <span class="badge-pill">planned</span> 的动作调用会返回未实现；最后一列为实测状态（口径日期 2026-12-05：234 支持 / 4 部分 / 10 不支持，未收录的注册表扩展标为「扩展」）。</p>
 <div class="callout">
   <svg aria-hidden="true"><use href="#i-info"/></svg>
   <div><strong>实现状态与数量无关。</strong>标为「支持」只代表该端点通过离线或实机验证，不代表所有响应 metadata 都完整；「部分」多集中在实体字段与消息定位，「不支持」多是宿主缺 op、审批标识无换算，或另一方私有端点。</div>
@@ -143,8 +143,8 @@ Content-Type: application/json
 <p>失败时 <code>status</code> 为 <code>failed</code>，<code>retcode</code> 为非 0，<code>data</code> 可以为 <code>null</code>；不得把失败当成功。</p>
 <h3>WebSocket / SSE</h3>
 <p>WebSocket 同一路径升级后双向收发动作与事件；SSE 的 <code>GET {path}</code> 只推事件，动作仍走 HTTP。事件、动作的 JSON 形状与上表相同。</p>
-<h2>API 一览（251 + 7 别名）</h2>
-<p>下表列出动作名、分组、说明、请求体、参数要求与实测状态。分类是展示分组，不代表必须按该顺序调用。</p><p><strong>数量口径：</strong>站点统计的“Payload 动作”数量来自 <code>docs/payload-ops.md</code> 的清单快照；动作注册表以 <code>actions.json</code> 为准，当前为 <strong>251</strong> 条（另有 7 个兼容别名；92 内核 / 121 待载荷 / 30 组合 / 8 已绑 op）；跨 NapCat 与 SnowLuma 去重的<strong>端点表</strong>是 244 项，实测 229 支持 / 4 部分 / 11 不支持。三个分母不同，不要互相加减。</p>
+<h2>API 一览（253 + 7 别名）</h2>
+<p>下表列出动作名、分组、说明、请求体、参数要求与实测状态。分类是展示分组，不代表必须按该顺序调用。</p><p><strong>数量口径：</strong>站点统计的“Payload 动作”数量来自 <code>docs/payload-ops.md</code> 的清单快照；动作注册表以 <code>actions.json</code> 为准，当前为 <strong>253</strong> 条（另有 7 个兼容别名）；跨 NapCat 与 SnowLuma 去重的<strong>端点表</strong>是 248 项，实测 234 / 4 / 10。三个分母不同，不要互相加减。</p>
 <h3>元动作（2）</h3>
 <p>除规范与扩展动作外，注册表还提供两个自描述动作，均无参数；<code>action_list</code> 返回的清单里也包含这两个动作本身。</p>
 <div class="table-wrap"><table>
@@ -191,12 +191,12 @@ Content-Type: application/json
 <th scope="col">参数（params 字段）</th><th scope="col">QSICK 状态</th>
 </tr></thead><tbody>
 <tr><td><code>delete_msg</code></td><td>撤回消息</td><td><code class="csv-body">{&quot;message_id&quot;:&lt;int64|string&gt;}</code><br><span class="docs-dim">message_id(必需)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
-<tr><td><code>get_forward_msg</code></td><td>获取合并转发消息</td><td><code class="csv-body">{&quot;message_id&quot;:&lt;int64|string&gt;,&quot;id&quot;:&lt;string&gt;}</code><br><span class="docs-dim">message_id(可选)；id(可选)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
+<tr><td><code>get_forward_msg</code></td><td>获取合并转发消息</td><td><code class="csv-body">{&quot;message_id&quot;:&lt;int64|string&gt;,&quot;id&quot;:&lt;string&gt;}</code><br><span class="docs-dim">message_id(可选)；id(可选)</span></td><td title="部分"><span class="status-pill partial" title="部分可用：forward_contexts 持久化上下文已接；只给 forward_id 时可恢复 chat/rootMsgId；2026-12-08 新卡片实测成功，旧 res_id 被 QQ 拒绝为 result=5">部分</span></td></tr>
 <tr><td><code>get_friend_msg_history</code></td><td>获取好友历史消息</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;int64:QQ号&gt;,&quot;message_seq&quot;:&lt;string&gt;,&quot;count&quot;:&lt;int64&gt;,&quot;reverse_order&quot;:&lt;bool&gt;,&quot;disable_get_url&quot;:&lt;bool&gt;,&quot;parse_mult_msg&quot;:&lt;bool&gt;,&quot;quick_reply&quot;:&lt;bool&gt;,&quot;reverseOrder&quot;:&lt;bool&gt;,&quot;message_id&quot;:&lt;int64&gt;}</code><br><span class="docs-dim">user_id(必需)；message_seq(可选，仅NapCat)；count(可选)；reverse_order(可选)；disable_get_url(可选，仅NapCat)；parse_mult_msg(可选，仅NapCat)；quick_reply(可选，仅NapCat)；reverseOrder(可选，仅NapCat)；message_id(可选，仅SnowLuma)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>get_group_msg_history</code></td><td>获取群历史消息</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;message_seq&quot;:&lt;string&gt;,&quot;count&quot;:&lt;int64&gt;,&quot;reverse_order&quot;:&lt;bool&gt;,&quot;disable_get_url&quot;:&lt;bool&gt;,&quot;parse_mult_msg&quot;:&lt;bool&gt;,&quot;quick_reply&quot;:&lt;bool&gt;,&quot;reverseOrder&quot;:&lt;bool&gt;,&quot;message_id&quot;:&lt;int64&gt;}</code><br><span class="docs-dim">group_id(必需)；message_seq(可选，仅NapCat)；count(可选)；reverse_order(可选)；disable_get_url(可选，仅NapCat)；parse_mult_msg(可选，仅NapCat)；quick_reply(可选，仅NapCat)；reverseOrder(可选，仅NapCat)；message_id(可选，仅SnowLuma)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
-<tr><td><code>get_msg</code></td><td>获取消息</td><td><code class="csv-body">{&quot;message_id&quot;:&lt;int64|string&gt;}</code><br><span class="docs-dim">message_id(必需)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
-<tr><td><code>mark_msg_as_read</code></td><td>标记消息已读（Go-CQHTTP）</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;string|int64&gt;,&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;message_id&quot;:&lt;int64&gt;,&quot;target_id&quot;:&lt;int64:QQ号&gt;}</code><br><span class="docs-dim">user_id(可选，仅NapCat)；group_id(可选，仅NapCat)；message_id(可选·NapCat；必需·SnowLuma)；target_id(可选，仅SnowLuma)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
-<tr><td><code>mark_private_msg_as_read</code></td><td>标记私聊已读</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;string|int64&gt;,&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;message_id&quot;:&lt;int64&gt;}</code><br><span class="docs-dim">user_id(可选)；group_id(可选，仅NapCat)；message_id(可选·NapCat；必需·SnowLuma)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
+<tr><td><code>get_msg</code></td><td>获取消息</td><td><code class="csv-body">{&quot;message_id&quot;:&lt;int64|string&gt;}</code><br><span class="docs-dim">message_id(必需)</span></td><td title="部分"><span class="status-pill partial" title="部分可用：历史回退与 message_refs 已接；只给 message_id 时可补全会话/seq，旧消息不再依赖进程内 messageRefs">部分</span></td></tr>
+<tr><td><code>mark_msg_as_read</code></td><td>标记消息已读（Go-CQHTTP）</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;string|int64&gt;,&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;message_id&quot;:&lt;int64&gt;,&quot;target_id&quot;:&lt;int64:QQ号&gt;}</code><br><span class="docs-dim">user_id(可选，仅NapCat)；group_id(可选，仅NapCat)；message_id(可选·NapCat；必需·SnowLuma)；target_id(可选，仅SnowLuma)</span></td><td title="部分"><span class="status-pill partial" title="部分可用：已改 SsoReadedReport，按 message_seq/time 标记；message_id 可经 message_refs 补全会话；待活体验证">部分</span></td></tr>
+<tr><td><code>mark_private_msg_as_read</code></td><td>标记私聊已读</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;string|int64&gt;,&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;message_id&quot;:&lt;int64&gt;}</code><br><span class="docs-dim">user_id(可选)；group_id(可选，仅NapCat)；message_id(可选·NapCat；必需·SnowLuma)</span></td><td title="部分"><span class="status-pill partial" title="部分可用：已改 SsoReadedReport，按 message_seq/time 标记；message_id 可经 message_refs 补全会话；待活体验证">部分</span></td></tr>
 <tr><td><code>send_custom_face</code></td><td>发送账号收藏表情（emoji_id 或 MD5），保留表情显示样式</td><td><code class="csv-body">{&quot;emoji_id&quot;:&lt;string&gt;,&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;user_id&quot;:&lt;int64:QQ号&gt;,&quot;reply_to&quot;:&lt;int64&gt;}</code><br><span class="docs-dim">emoji_id(必需)；group_id(可选)；user_id(可选)；reply_to(可选)</span></td><td title="是；备注：仅 SnowLuma 提供（收藏表情扩展）：NapCat 未实现"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>send_forward_msg</code></td><td>发送合并转发消息</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;int64:QQ号&gt;,&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;messages&quot;:&lt;消息段[]|消息段&gt;,&quot;message&quot;:&lt;消息段&gt;,&quot;message_type&quot;:&lt;string&gt;,&quot;source&quot;:&lt;string&gt;,&quot;summary&quot;:&lt;string&gt;,&quot;prompt&quot;:&lt;string&gt;,&quot;news&quot;:&lt;any&gt;}</code><br><span class="docs-dim">user_id(可选)；group_id(可选)；messages(必需·NapCat；可选·SnowLuma)；message(可选)；message_type(可选，仅SnowLuma)；source(可选，仅SnowLuma)；summary(可选，仅SnowLuma)；prompt(可选，仅SnowLuma)；news(可选，仅SnowLuma)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>send_group_msg</code></td><td>发送群消息</td><td><code class="csv-body">{&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;message&quot;:&lt;消息段&gt;,&quot;auto_escape&quot;:&lt;bool&gt;}</code><br><span class="docs-dim">group_id(必需)；message(必需)；auto_escape(可选)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
@@ -511,7 +511,7 @@ Content-Type: application/json
 <tr><td><code>get_recent_contact_list</code></td><td>最近会话列表 (QSICK 扩展)</td><td><code>count</code><span class="ptype">int</span></td><td title="注册表扩展动作，未在 NapCat/SnowLuma 能力表的标准动作中收录"><span class="status-pill extra">扩展</span></td></tr>
 <tr><td><code>get_robot_uin_range</code></td><td>获取机器人 UIN 范围</td><td><code class="csv-body">{}</code><br><span class="docs-dim">无参数（传 {}）</span></td><td title="是；备注：仅 NapCat 提供：SnowLuma 未实现"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>list_filesets</code></td><td>列出当前账号的所有闪传文件集</td><td><code class="csv-body">{}</code><br><span class="docs-dim">无参数（传 {}）</span></td><td title="是；备注：仅 SnowLuma 提供（闪传扩展）：NapCat 未实现"><span class="status-pill ok">支持</span></td></tr>
-<tr><td><code>mark_group_msg_as_read</code></td><td>标记群聊已读</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;string|int64&gt;,&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;message_id&quot;:&lt;int64&gt;}</code><br><span class="docs-dim">user_id(可选，仅NapCat)；group_id(可选)；message_id(可选·NapCat；必需·SnowLuma)</span></td><td title="是"><span class="status-pill ok">支持</span></td></tr>
+<tr><td><code>mark_group_msg_as_read</code></td><td>标记群聊已读</td><td><code class="csv-body">{&quot;user_id&quot;:&lt;string|int64&gt;,&quot;group_id&quot;:&lt;int64:QQ号&gt;,&quot;message_id&quot;:&lt;int64&gt;}</code><br><span class="docs-dim">user_id(可选，仅NapCat)；group_id(可选)；message_id(可选·NapCat；必需·SnowLuma)</span></td><td title="部分"><span class="status-pill partial" title="部分可用：已改 SsoReadedReport，按 message_seq 标记；message_id 可经 message_refs 补全会话；待活体验证">部分</span></td></tr>
 <tr><td><code>modify_custom_face</code></td><td>修改收藏表情备注</td><td><code class="csv-body">{&quot;emoji_id&quot;:&lt;string&gt;,&quot;desc&quot;:&lt;string&gt;}</code><br><span class="docs-dim">emoji_id(必需)；desc(可选)</span></td><td title="是；备注：仅 SnowLuma 提供（收藏表情扩展）：NapCat 未实现；2026-12-03 实机：改描述→读回一致→还原成功"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>move_custom_face_to_front</code></td><td>收藏表情移到最前</td><td><code class="csv-body">{&quot;emoji_id&quot;:&lt;string&gt;}</code><br><span class="docs-dim">emoji_id(必需)</span></td><td title="是；备注：仅 SnowLuma 提供（收藏表情扩展）：NapCat 未实现"><span class="status-pill ok">支持</span></td></tr>
 <tr><td><code>nc_get_rkey</code></td><td>获取 RKey</td><td><code class="csv-body">{}</code><br><span class="docs-dim">无参数（传 {}）</span></td><td title="是；备注：NapCat 独立注册的名称；SnowLuma 仅作为 get_rkey 的别名接受"><span class="status-pill ok">支持</span></td></tr>
