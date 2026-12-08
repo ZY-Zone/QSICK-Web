@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <title>网络配置 · QSICK 文档</title>
+  <meta name="description" content="QSICK 网络配置新手指南：选连接方式、填地址和端口，让机器人框架连上 QSICK。">
+  <link rel="canonical" href="https://www.sickcc.online/QSICK/docs/network">
+  <link rel="icon" type="image/png" href="/QSICK/assets/img/favicon-32.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("qsick-theme") || "light";
+        document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/QSICK/assets/css/docs.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+</svg>
+<div class="docs-overlay" id="docsOverlay"></div>
+<div class="docs-shell">
+<aside class="docs-side" id="docsSide" aria-label="文档目录">
+  <div class="docs-brand-row">
+    <a class="docs-brand" href="/QSICK/docs"><img src="/QSICK/assets/img/logo.png" alt="" width="28" height="28"><span>QSICK</span><em>文档</em></a>
+    <button class="docs-close" id="docsClose" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <label class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+    <input id="docsSearch" type="search" placeholder="搜索文档" autocomplete="off" spellcheck="false">
+    <kbd>Ctrl K</kbd>
+  </label>
+  <nav class="docs-nav" aria-label="文档目录">
+    <a class="docs-nav-top" href="/QSICK/docs">文档首页</a>
+    <details class="docs-group" open>
+      <summary>快速开始</summary>
+      <a class="" href="/QSICK/docs/manager" data-title="QSICKmanager 推荐方式：下载单文件启动器，向导里完成环境检查、拉取 QSICK 源码与 QQ 客户端，之后一键启动 / 更新。">QSICKmanager（推荐）</a>
+        <a class="" href="/QSICK/docs/ssh-manager" data-title="SSH-QSICKmanager Linux 服务器推荐方式：Windows 端 SSH 连接，远程完成环境、QSICK 与 QQNT 安装，screen 持久运行。">SSH-QSICKmanager（Linux 推荐）</a>
+      <a class="" href="/QSICK/docs/source" data-title="源码运行-Windows 需要 uv（由它管理 Python 3.12+）与 Git：克隆仓库、start.bat 首次初始化，适合改代码与追新。">源码运行-Windows</a>
+        <a class="" href="/QSICK/docs/source-linux" data-title="源码运行-Linux 在 Linux 上克隆仓库并运行 start.sh。">源码运行-Linux</a>
+      <a class="" href="/QSICK/docs/build" data-title="构建运行 构建版 QSICK.exe 解压即用，不需要 Python / uv / Node；更新时整包替换。">构建运行</a>
+    </details>
+    <details class="docs-group" open>
+      <summary>面板</summary>
+      <a class="" href="/QSICK/docs/webui" data-title="WebUI FastAPI + Jinja2 面板：仪表盘、实时日志、动作测试器与登录鉴权。">WebUI</a>
+        <a class="active" href="/QSICK/docs/network" data-title="网络配置 选连接方式、填地址和端口，让机器人框架连上 QSICK。">网络配置</a>
+    </details>
+    <details class="docs-group" open>
+      <summary>内核</summary>
+      <a class="" href="/QSICK/docs/architecture" data-title="架构 从 Windows 注入 / Linux headless host 到协议端的完整链路：多实例数据流、消息与动作流水线、失败时的姿态。">架构</a>
+      <a class="" href="/QSICK/docs/instances" data-title="实例 Windows / Linux pipe session：共享客户端、独立 session 目录、端口与启动链路；老式 headless 已弃用。">实例</a>
+    </details>
+    <details class="docs-group" open>
+      <summary>协议</summary>
+      <a class="" href="/QSICK/docs/onebot11" data-title="OneBot v11 默认聊天协议：HTTP / WebSocket / SSE、事件与 253 个动作的全覆盖说明。">OneBot v11</a>
+      <a class="" href="/QSICK/docs/milky" data-title="Milky Milky v1.3：端点、事件、65/65 API 覆盖与已知限制。">Milky</a>
+      <a class="" href="/QSICK/docs/maxstore" data-title="maxStore 不是聊天协议：先落原始 payload 的证据库，以及它与协议分发的关系。">maxStore</a>
+    </details>
+    <details class="docs-group" open>
+      <summary>扩展</summary>
+      <a class="" href="/QSICK/docs/plugins" data-title="插件 API 插件清单、权限、生命周期钩子、配置界面与远程插件市场的完整契约。">插件 API</a>
+      <a class="" href="/QSICK/docs/payload" data-title="Payload ABI 原生 payload 的帧协议、op 契约、钩子偏移表、注入与管道认证。">Payload ABI</a>
+    </details>
+    <details class="docs-group" open>
+      <summary>其余</summary>
+      <a class="" href="/QSICK/docs/security" data-title="安全 使用 QSICK 前的安全提醒、账号与部署风险，以及责任声明。">安全</a>
+        <a class="" href="/QSICK/docs/environment" data-title="运行环境 Linux / Windows 的自检与环境补缺。">运行环境</a>
+      <a class="" href="/QSICK/docs/contact" data-title="联系我们 QQ 交流群、GitHub Issues 与提问前需要准备的信息。">联系我们</a>
+    </details>
+    <p class="docs-nav-empty" id="docsEmpty">没有匹配的文档</p>
+  </nav>
+  <div class="docs-side-foot">
+    <a href="/QSICK/">← 返回官网</a>
+    <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge" target="_blank" rel="noopener">GitHub 仓库</a>
+  </div>
+</aside>
+  <div class="docs-pane">
+<header class="docs-top">
+  <button class="docs-burger" id="docsBurger" type="button" aria-label="打开文档目录" aria-controls="docsSide" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="docs-top-crumb" aria-label="位置"><a href="/QSICK/">QSICK</a><span>/</span><a href="/QSICK/docs">文档</a><span>/</span><span>网络配置</span></nav>
+  <div class="docs-top-links">
+    <a href="/QSICK/docs">文档首页</a>
+    <a href="/QSICK/about.html">关于</a>
+    <a href="https://github.com/ZY-Zone/QSICK--QQ_NT-Bridge" target="_blank" rel="noopener">GitHub</a>
+    <button class="docs-theme" id="docsTheme" type="button" aria-label="切换主题" title="切换主题"><svg class="docs-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="docs-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+  </div>
+</header>
+<main class="docs-main">
+  <div class="docs-content">
+<div class="docs-crumbs"><a href="/QSICK/docs">文档首页</a><span>/</span><span>网络配置</span></div>
+<header class="docs-head">
+  <div class="docs-tagrow"><span class="docs-tag docs-tag-os">网络</span><span class="docs-tag">OneBot v11</span><span class="docs-tag">Milky</span></div>
+  <h1>网络配置</h1>
+  <p class="docs-meta">约 1,200 字 · 4 分钟阅读</p>
+</header>
+<article class="docs-body docs-body-editorial">
+  <p>这一页只解决一件事：让 QSICK 和你的机器人框架连上。先决定“谁去连谁”，再填地址、端口和令牌，最后在框架里测试一次。</p>
+
+  <section class="doc-section">
+    <h2>先选一种连接方式</h2>
+    <p>QSICK 和框架之间只需要一条连接。不要三种都建，按框架的要求选一种即可。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">QSICK 里的选项</th><th scope="col">谁主动</th><th scope="col">什么时候选</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HTTP 服务器</strong></td><td>框架来调用 QSICK</td><td>框架让你填一个 <code>http://</code> 地址，用来调用接口</td></tr>
+        <tr><td><strong>WS 服务器</strong></td><td>框架来连 QSICK</td><td>框架让你填 QSICK 的 <code>ws://</code> 地址，由框架连过来</td></tr>
+        <tr><td><strong>WS 客户端</strong></td><td>QSICK 去连框架</td><td>框架已经给你一个 <code>ws://</code> 地址，让 QSICK 主动连过去</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><svg aria-hidden="true"><use href="#i-info"/></svg><div><strong>还是不确定？</strong>看框架文档里让你填的是 <code>http://</code> 还是 <code>ws://</code>：让你填 QSICK 的地址，就在 QSICK 建服务器；让你把地址填进 QSICK，就建 WS 客户端。</div></div>
+  </section>
+
+  <section class="doc-section">
+    <h2>三步配好</h2>
+    <ol>
+      <li>打开 WebUI，进入<strong>网络配置</strong>。先在左边选要用的 QQ 账号，再选连接方式。</li>
+      <li>点“新建配置”，协议一般选 <strong>OneBot v11</strong>；只有框架明确要求 Milky 时才选 Milky。然后填下面的信息。</li>
+      <li>勾选“启用此配置”，保存。回到框架里填地址、测试连接。</li>
+    </ol>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">要填的</th><th scope="col">怎么填</th></tr></thead>
+      <tbody>
+        <tr><td>地址</td><td>QSICK 和框架在同一台电脑时填 <code>127.0.0.1</code>；不要一上来就填 <code>0.0.0.0</code>。</td></tr>
+        <tr><td>端口</td><td>随便选一个没被占用的，例如 <code>3000</code>。不要填 WebUI 的 <code>5754</code>。</td></tr>
+        <tr><td>路径</td><td>保持 <code>/</code>。只有框架明确要求时才改。</td></tr>
+        <tr><td>访问令牌</td><td>本机使用可以留空；公网或别人也能访问时必须设置，并且框架里要填同一个值。</td></tr>
+        <tr><td>WS 客户端的地址</td><td>填框架给你的地址，例如 <code>ws://127.0.0.1:8080/onebot/v11/ws</code>。</td></tr>
+      </tbody>
+    </table></div>
+    <p>保存后看配置卡片是否正常、日志里有没有端口占用或地址不可用的报错。</p>
+  </section>
+
+  <section class="doc-section">
+    <h2>框架里填什么</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">你建的连接</th><th scope="col">框架里填</th></tr></thead>
+      <tbody>
+        <tr><td>HTTP 服务器</td><td><code>http://127.0.0.1:3000/</code></td></tr>
+        <tr><td>WS 服务器</td><td><code>ws://127.0.0.1:3000/</code></td></tr>
+        <tr><td>WS 客户端</td><td>不用给框架填地址；QSICK 会主动去连你填的那个地址</td></tr>
+      </tbody>
+    </table></div>
+    <p class="faint">端口和路径换成你实际填的。选 Milky 时，接口地址会多出 <code>/api</code> 部分，事件地址是 <code>/event</code>；不确定就先用 OneBot v11。</p>
+  </section>
+
+  <section class="doc-section">
+    <h2>怎么知道连上了</h2>
+    <ul>
+      <li>网络配置卡片显示已启用，没有红色报错。</li>
+      <li>框架里显示已连接，或者能成功执行一个“获取登录信息”的接口。</li>
+      <li>在 QQ 里发一条消息，框架能收到对应事件。</li>
+    </ul>
+  </section>
+
+  <section class="doc-section">
+    <h2>常见问题</h2>
+    <ul>
+      <li><strong>端口被占用。</strong>换一个端口，或停掉重复的 QSICK 配置；同一条连接不要建两遍。</li>
+      <li><strong>框架连不上。</strong>确认 QSICK 和框架在同一台电脑（不在同一台就把 <code>127.0.0.1</code> 换成服务器地址）、端口一致、<code>ws://</code> 没有写成 <code>http://</code>。</li>
+      <li><strong>能调用接口但收不到消息。</strong>只建 HTTP 服务器不会主动推事件；改用 WS 服务器/WS 客户端，或在 HTTP 配置里打开同路径 WebSocket。</li>
+      <li><strong>提示令牌不对。</strong>QSICK 和框架两边的令牌必须一致；它不是 WebUI 登录密码。</li>
+      <li><strong>动作执行到了另一个号。</strong>检查配置绑定的账号，以及请求里带的账号是否正确。</li>
+    </ul>
+    <div class="callout warn"><svg aria-hidden="true"><use href="#i-warning"/></svg><div><strong>公网使用先加令牌。</strong>默认只监听本机最安全；把地址改成 <code>0.0.0.0</code> 或放到公网时，必须设置访问令牌并限制防火墙端口。</div></div>
+  </section>
+
+</article>
+<nav class="docs-pager" aria-label="上一篇 / 下一篇">
+    <a href="/QSICK/docs/webui"><span>上一篇</span>WebUI</a>
+    <a class="next" href="/QSICK/docs/architecture"><span>下一篇</span>架构</a>
+  </nav>
+<footer class="docs-foot"><span>© 2026 QSICK · ZY-Zone</span><span>·</span><a href="/QSICK/">返回官网</a><span>·</span><a href="/QSICK/about.html#disclaimer">免责声明</a></footer>
+  </div>
+  <aside class="docs-toc" id="docsToc" aria-label="页面导航">
+    <p class="docs-toc-title">页面导航</p>
+    <nav class="docs-toc-nav" id="docsTocNav"></nav>
+  </aside>
+</main>
+  </div>
+</div>
+<script src="/QSICK/assets/js/docs.js" defer></script>
+</body>
+</html>
